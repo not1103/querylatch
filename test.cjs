@@ -58,3 +58,16 @@ test('50,000 rows × 1,000 negatives',()=>{
  const rs=Q.rules(Array.from({length:1000},(_,i)=>'[term '+i+']').join('\n'))
  eq.equal(Q.audit(Q.index(data.list,rs),rs).hits.length,50000)
 })
+test('exact draft suppresses conflicting history and punctuation',()=>{
+ const data=Q.parse('Search term,Conversions\nblue shoes,1\nBlue SHOES,0\nfree shoes,0\nfree shoes,0\nshoe-repair,0')
+ const result=Q.narrow(data.list,data.list)
+ eq.deepEqual(result.alternatives,['[free shoes]'])
+ eq.equal(result.excluded,2)
+})
+test('sample exact draft replays the retained cost',()=>{
+ const rs=Q.rules('free\n"shoe repair"\n[used sneakers]\nfree shipping'),rows=Q.parse(example).list
+ const a=Q.audit(Q.index(rows,rs),rs)
+ const exact=Q.rules(Q.narrow(rows,a.hits).alternatives.join('\n'))
+ const b=Q.audit(Q.index(rows,exact),exact)
+ eq.deepEqual([exact.length,b.conv,b.zeroCost],[3,0,198.5])
+})

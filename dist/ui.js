@@ -3,6 +3,7 @@ const sample="Search term,Campaign,Ad group,Conversions,Cost,Conv. value,Currenc
 const $=id=>document.getElementById(id),Q=QueryLatch
 const fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:4})
 const home='https://querylatch.noblebag4.chatgpt.site/'
+let proposal=null
 let sourceName='',report,rs,indexed,analysis,filtered,off=new Set(),page=0,scope=[],version=0
 const perPage=25
 const $intro=document.querySelector('.intro')
@@ -31,8 +32,8 @@ function reset(){
   $('filename').textContent='Choose a CSV or drop it here'
   for(const id of ['file','report','neg'])$(id).value=''
   $('decimal').value='.';$('only').checked=false
-  report=rs=indexed=analysis=filtered=null;scope=[];off.clear()
-  for(const id of ['printscope','printnote','source','rules','hits','campaign','group','metrics','note'])$(id).replaceChildren()
+  report=rs=indexed=analysis=filtered=proposal=null;$('narrow').open=false;scope=[];off.clear()
+  for(const id of ['alternative','printscope','printnote','source','rules','hits','campaign','group','metrics','note'])$(id).replaceChildren()
   $('run').disabled=false;mode(false);error();count();edit()
 }
 function edit(){
@@ -121,8 +122,30 @@ function render(){
   if(previous!==undefined)$('rules').querySelectorAll('input')[previous]?.focus({preventScroll:true})
   $('rules').scrollTop=pos
   $('save').disabled=off.size===rs.length;$('restore').disabled=!off.size
+  if($('narrow').open)compare()
   show()
 }
+function compare(){
+  if(!analysis)return
+  const {alternatives,excluded}=Q.narrow(scope,analysis.hits)
+  const panel=$('alternative')
+  panel.replaceChildren()
+  $('draft').hidden=true
+  proposal=null
+  if(!alternatives.length||alternatives.length>1000){
+    panel.append(element('p',alternatives.length?'Over 1,000 exact candidates. Narrow your scope first.':'No eligible exact negatives here.'))
+    return
+  }
+  try{
+    const text=alternatives.join('\n'),rules=Q.rules(text)
+    const result=Q.audit(Q.index(scope,rules),rules)
+    if(result.hits.some(r=>r.conv!==0))throw Error('Draft overlaps converting searches. Check manually.')
+    panel.append(element('p',alternatives.length+' exact negatives · '+excluded+' distinct candidates omitted · '+result.hits.length+' matching rows · '+fmt(result.conv)+' recorded conversions'+(report.hasCost?' · '+fmt(result.zeroCost)+' historical cost':'')),element('pre',alternatives.join('\n')))
+    proposal=text;$('draft').hidden=false
+  }catch(e){panel.append(element('p',e.message))}
+}
+$('narrow').ontoggle=()=>{if($('narrow').open)compare()}
+$('draft').onclick=()=>{if(proposal)save('querylatch-draft-review-only.txt',proposal,'text/plain;charset=utf-8')}
 function show(){
   filtered=analysis.hits.filter(r=>!$('only').checked||r.conv>0)
   const pages=Math.ceil(filtered.length/perPage)
@@ -173,5 +196,9 @@ $('lead').onsubmit=async e=>{
 $('share').onclick=async()=>{
   try{await navigator.clipboard.writeText(home+'?src=share');$('share').textContent='Link copied'}catch{prompt('Copy this link',home+'?src=share')}
 }
-if(location.hash==='#pilot')$('agency').click()
+function hashAction(){
+  if(location.hash==='#pilot'&&!$('pilot').open)$('agency').click()
+}
+hashAction()
+window.addEventListener('hashchange',hashAction)
 if(location.hash==='#demo')$('demo').click()

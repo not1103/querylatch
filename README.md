@@ -4,13 +4,13 @@
 
 A broad negative for `free` also catches “running shoes free shipping”. Before you apply a list, replay a Google Search terms CSV in your browser. No sign-in or Google Ads API access required. Your report stays on your device.
 
-![QueryLatch negative keyword simulator](dist/card.png)
+[![Sample conflict review, switching rules off and comparing a draft](walkthrough.gif)](https://querylatch.noblebag4.chatgpt.site/?src=github#demo)
 
 ## A 30-second experiment
 
 In the fictional shoe store example, four negatives match 18 historical conversions. Disable `free`. The total falls to 14, even though that rule alone matches 15. Eleven conversions still match other negatives. The **exclusive** count tells you what a single change actually affects.
 
-Try replacing the list with these three exact negatives.
+Restore all four rules. Open **Compare an exact-only draft** to generate and replay these three exact negatives.
 
 ```text
 [free running shoes]
@@ -19,6 +19,8 @@ Try replacing the list with these three exact negatives.
 ```
 
 The revised sample matches three historical rows costing USD 198.50 and zero conversions. Spend is historical. No savings are implied.
+
+[See a sample agency report](https://querylatch.noblebag4.chatgpt.site/agency) for a client-facing example with a reviewer note and top matching searches.
 
 ## Use your data
 

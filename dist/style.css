@@ -125,3 +125,16 @@ main{width:100%}.panel,.metric{padding:6px;box-shadow:none;border:none}.metric:f
 }
 #printscope,#printnote{display:none}
 @media print{#printscope,#printnote{display:block;margin:8px 0;font-size:10pt}.metric b{font-size:1.2rem}.review{margin:8px 0}}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:195px;overflow:auto;padding:18px;border-radius:10px;background:var(--soft);font-size:.94rem}
+#alternative p{font-weight:600;color:var(--ink)}
+@media print{#narrow{display:none!important}}
+article.agency{max-width:960px}
+.report{margin:16px auto 28px;overflow-x:auto}
+.report h1{font-size:2rem}
+.report h2{font-size:1.17rem}
+.report p{font-size:.96rem}
+.report .metric{padding:12px}
+.proofbrand{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--blue);padding-bottom:16px;margin-bottom:25px}
+.proofbrand img{width:34px}
+@media(max-width:640px){article h1{font-size:2rem}.report{padding:14px}.report h1{font-size:1.65rem}.report .metric{font-size:.8rem}.report .metrics{gap:5px}.report .metric b{font-size:1.3rem}}
+@media print{article.agency>:not(.report){display:none}.report{overflow:visible}}

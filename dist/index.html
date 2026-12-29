@@ -38,6 +38,9 @@
 <div class="panel review"><div class="bar"><h3>Test changes</h3><button class="link" id="restore">Enable all</button></div>
 <p>Uncheck a negative to simulate removing it. Each rule shows its own matches. Exclusive conversions match only that enabled rule. Totals count each row once.</p>
 <div id="rules"></div><div class="end"><button class="outline" id="save">Save enabled list</button></div></div>
+<details id="narrow" class="panel review"><summary>Compare an exact-only draft</summary>
+<p>Preview exact negatives for matched zero-conversion searches. We omit terms with conversions anywhere in scope, long queries and unsupported symbols. Check conversion lag, intent and unreported queries before applying anything.</p>
+<div id="alternative"></div><button id="draft" class="outline">Download draft for review</button></details>
 <div class="panel review"><div class="bar"><h3>Matching searches</h3><button class="primary" id="export">Export CSV</button></div>
 <div class="field"><label><input type="checkbox" id="only"> With conversions only</label><span id="shown"></span></div>
 <div id="printnote"></div><div class="scroll"><table><thead><tr><th>Search term</th><th>Matched by</th><th>Conv.</th><th>Cost</th><th>Value</th></tr></thead><tbody id="hits"></tbody></table></div>
@@ -49,9 +52,9 @@
 <details><summary>What does a conflict mean?</summary><p>A proposed negative matches the text of a past search. Check the campaign, conversion quality and date range before making changes. This simulator cannot predict missed revenue or reproduce every Google Ads matching decision. <a href="guide.html">Read the matching rules</a></p></details>
 <details><summary>Does QueryLatch access my Google Ads account?</summary><p>No. Your report and negatives are processed in memory on your device. Close the tab or clear data to discard them. No ad settings change. The optional agency form sends your contact details separately. <a href="privacy.html">Privacy</a></p></details></section>
 </main>
-<footer><span>QueryLatch · Independent tool</span><a href="guide.html">Guide</a><a href="privacy.html">Privacy</a><button class="link" id="share">Copy tool link</button></footer>
+<footer><span>QueryLatch · Independent tool</span><a href="guide.html">Guide</a><a href="agency.html">Agency sample</a><a href="privacy.html">Privacy</a><button class="link" id="share">Copy tool link</button></footer>
 <dialog id="pilot"><button id="close" aria-label="Close" class="outline">×</button><div class="eyebrow">AGENCY PILOT</div><h2>Make the review yours</h2>
 <p>Request a branded offline checker with your logo, a client-ready print layout and a custom CSV header mapping for your team.</p><p><strong>Proposed fee · US$499 one time</strong><br>One agency, one template. Request details before committing. No payment today.</p>
-<form id="lead"><label>Work email<input type="email" maxlength="254" id="email" autocomplete="email" required></label><label>Accounts managed<select id="accounts"><option>1–5</option><option>6–20</option><option>21+</option></select></label><input name="website" tabindex="-1" autocomplete="off" hidden>
+<p><a href="agency.html" target="_blank" rel="noopener">Preview the sample client report</a></p><form id="lead"><label>Work email<input type="email" maxlength="254" id="email" autocomplete="email" required></label><label>Accounts managed<select id="accounts"><option>1–5</option><option>6–20</option><option>21+</option></select></label><input name="website" tabindex="-1" autocomplete="off" hidden>
 <label><input type="checkbox" required id="consent"> Contact me about this pilot. <a href="privacy.html" target="_blank">Privacy</a></label><button class="primary">Request pilot details</button></form><p role="status" id="response"></p></dialog>
 </body></html>

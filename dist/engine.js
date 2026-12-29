@@ -138,6 +138,23 @@ globalThis.QueryLatch = (() => {
     hits.sort((a,b)=>b.conv-a.conv||b.cost-a.cost)
     return {stats,hits,conv,cost,value,zeroCost,total}
   }
+  // Keep a literal query only if all its occurrences in scope had zero conversions.
+  function narrow(scope,hits){
+    const protectedKeys=new Set(scope.filter(r=>r.conv!==0).map(r=>r.words.join(' ')))
+    const seen=new Set(), alternatives=[]
+    let excluded=0
+    for(const row of hits){
+      if(row.conv!==0)continue
+      const key=row.words.join(' ')
+      if(seen.has(key))continue
+      seen.add(key)
+      if(protectedKeys.has(key)||row.words.length>10||row.term.length>80||/[^\p{L}\p{M}\p{N} &]/u.test(row.term)||/\bOR\b/.test(row.term)||!key){
+        excluded++;continue
+      }
+      alternatives.push('['+row.term+']')
+    }
+    return {alternatives,excluded}
+  }
   function csv(rows){
     return '\uFEFF'+rows.map(row=>row.map(x=>{
       let v=String(x??'')
@@ -145,5 +162,5 @@ globalThis.QueryLatch = (() => {
       return '"'+v.replaceAll('"','""')+'"'
     }).join(',')).join('\r\n')
   }
-  return {parse,tokens,rules,matches,index,audit,csv}
+  return {parse,tokens,rules,matches,index,audit,narrow,csv}
 })()
