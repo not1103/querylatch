@@ -14,7 +14,7 @@ function element(tag,text,cls){
   return el
 }
 function error(message=''){
-  for(const [from,to] of Object.entries({"Choose a report or paste a table first.": "請先揀選報表或貼上表格。", "Include Search term and Conversions as column headers. Use CSV or tab-separated text.": "請加入「搜尋字詞」同「轉換次數」欄名，用 CSV 或 TSV 格式。", "Enter 1 to 1,000 negative keywords, one per line.": "請輸入 1 至 1,000 個否定字，每行一個。", "Check the number format at record": "檢查數字格式，記錄", "or switch the decimal separator.": "或者切換小數分隔符號。", "Use one currency per report.": "每份報表只可以用一種貨幣。", "Missing term or inconsistent columns at record": "搜尋字詞缺失或欄數錯誤，記錄", "Check brackets, symbols or length on this negative:": "請檢查括號、符號同長度："}))message=message.replace(from,to)
+  for(const [from,to] of Object.entries({"Choose a report or paste a table first.": "請先揀選報表或貼上表格。", "Include Search term and Conversions as column headers. Use CSV or tab-separated text.": "請加入「搜尋字詞」同「轉換次數」欄名，用 CSV 或 TSV 格式。", "Enter 1 to 1,000 negative keywords, one per line.": "請輸入 1 至 1,000 個否定字，每行一個。", "Check the number format at record": "檢查數字格式，記錄", "or switch the decimal separator.": "或者切換小數分隔符號。", "Use one currency per report.": "每份報表只可以用一種貨幣。", "Missing term or inconsistent columns at record": "搜尋字詞缺失或欄數錯誤，記錄", "Check brackets, symbols or length on this negative:": "請檢查括號、符號同長度：", "Missing conversions at record": "以下記錄缺少轉換次數", ". Enter zero only if confirmed.": "。確認冇轉換先可以填 0。", "Duplicate report columns. Keep one column for each metric and dimension.": "報表有重複欄位。同一項指標或維度只可以保留一欄。"}))message=message.replace(from,to)
   $('error').textContent=message
   $('error').hidden=!message
 }
@@ -179,7 +179,7 @@ $('save').onclick=()=>save('querylatch-enabled.txt',rs.filter((r,i)=>!off.has(i)
 $('export').onclick=()=>save('querylatch-review.csv',Q.csv([['Search term','Campaign','Ad group','Matched negatives','Conversions','Cost','Conv. value','Currency code'],...filtered.map(r=>[r.term,r.campaign,r.group,r.active.map(i=>rs[i].line).join(' | '),r.conv,report.hasCost?r.cost:'',report.hasValue?r.value:'',report.currency])]),'text/csv;charset=utf-8')
 $('print').onclick=()=>window.print()
 $('agency').onclick=()=>{
-  if(location.origin!==new URL(home).origin&&!['localhost','127.0.0.1'].includes(location.hostname)){window.open(home+'?src=github#pilot','_blank','noopener,noreferrer');return}
+  if(!$('checkout-slot')){window.open(home+'?src=github#pilot','_blank','noopener,noreferrer');return}
   $('pilot').showModal()
 }
 $('close').onclick=()=>$('pilot').close()

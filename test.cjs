@@ -86,3 +86,19 @@ test('CJK segmentation, full-width notation and localized summaries',()=>{
  eq.equal(jp.skipped,1);eq.equal(jp.list[0].cost,800)
  eq(match('東京の靴修理','「靴修理」'));eq(match('香港免費送貨','免費'));eq(!match('香港免費送貨','［免費］'))
 })
+test('a missing conversion count cannot turn into an exclusion',()=>{
+ for(const cell of ['','--','—','-',' ']){
+   eq.throws(()=>Q.parse('Search term,Conversions,Cost\nfree shoes,'+cell+',99'),/Missing conversions at record 2/)
+ }
+ const a=Q.parse('Search term,Conversions,Cost\nfree shoes,0,—')
+ eq.equal(a.missing,1)
+ eq.deepEqual(Q.narrow(a.list,a.list).alternatives,['[free shoes]'])
+})
+test('ambiguous aliases, conflicting explicit currency amounts and invalid symbols',()=>{
+ for(const head of ['Search term,Conversions,Conv.','Search term,Conversions,Conversiones','Query,Search term,Conversions']){
+   eq.throws(()=>Q.parse(head+'\nfoo,1,2'),/Duplicate report columns/)
+ }
+ eq.throws(()=>Q.parse('Search term,Conversions,Cost,Conv. value\nfoo,1,EUR 42,310 USD'),/one currency/)
+ eq.equal(Q.parse('Search term,Conversions,Cost\nfoo,1,USD 42').currency,'USD')
+ for(const line of ['free (shipping)','cheap`sale','abc)'])eq.throws(()=>Q.rules(line))
+})

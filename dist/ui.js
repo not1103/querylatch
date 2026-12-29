@@ -178,7 +178,7 @@ $('save').onclick=()=>save('querylatch-enabled.txt',rs.filter((r,i)=>!off.has(i)
 $('export').onclick=()=>save('querylatch-review.csv',Q.csv([['Search term','Campaign','Ad group','Matched negatives','Conversions','Cost','Conv. value','Currency code'],...filtered.map(r=>[r.term,r.campaign,r.group,r.active.map(i=>rs[i].line).join(' | '),r.conv,report.hasCost?r.cost:'',report.hasValue?r.value:'',report.currency])]),'text/csv;charset=utf-8')
 $('print').onclick=()=>window.print()
 $('agency').onclick=()=>{
-  if(location.origin!==new URL(home).origin&&!['localhost','127.0.0.1'].includes(location.hostname)){window.open(home+'?src=github#pilot','_blank','noopener,noreferrer');return}
+  if(!$('checkout-slot')){window.open(home+'?src=github#pilot','_blank','noopener,noreferrer');return}
   $('pilot').showModal()
 }
 $('close').onclick=()=>$('pilot').close()

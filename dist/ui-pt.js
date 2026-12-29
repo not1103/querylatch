@@ -14,7 +14,7 @@ function element(tag,text,cls){
   return el
 }
 function error(message=''){
-  for(const [from,to] of Object.entries({"Choose a report or paste a table first.": "Escolha um relatório ou cole uma tabela.", "Include Search term and Conversions as column headers. Use CSV or tab-separated text.": "Inclua Termo de pesquisa e Conversões em CSV ou TSV.", "Enter 1 to 1,000 negative keywords, one per line.": "Digite de 1 a 1.000 negativas, uma por linha.", "Check the number format at record": "Confira o número no registro", "or switch the decimal separator.": "ou altere o separador decimal.", "Use one currency per report.": "Use apenas uma moeda por relatório.", "Missing term or inconsistent columns at record": "Termo ausente ou colunas inconsistentes na linha", "Check brackets, symbols or length on this negative:": "Confira colchetes, símbolos ou tamanho da negativa:"}))message=message.replace(from,to)
+  for(const [from,to] of Object.entries({"Choose a report or paste a table first.": "Escolha um relatório ou cole uma tabela.", "Include Search term and Conversions as column headers. Use CSV or tab-separated text.": "Inclua Termo de pesquisa e Conversões em CSV ou TSV.", "Enter 1 to 1,000 negative keywords, one per line.": "Digite de 1 a 1.000 negativas, uma por linha.", "Check the number format at record": "Confira o número no registro", "or switch the decimal separator.": "ou altere o separador decimal.", "Use one currency per report.": "Use apenas uma moeda por relatório.", "Missing term or inconsistent columns at record": "Termo ausente ou colunas inconsistentes na linha", "Check brackets, symbols or length on this negative:": "Confira colchetes, símbolos ou tamanho da negativa:", "Missing conversions at record": "Faltam conversões no registro", ". Enter zero only if confirmed.": ". Insira zero somente se confirmado.", "Duplicate report columns. Keep one column for each metric and dimension.": "Há colunas duplicadas. Mantenha uma por métrica e dimensão."}))message=message.replace(from,to)
   $('error').textContent=message
   $('error').hidden=!message
 }
@@ -179,7 +179,7 @@ $('save').onclick=()=>save('querylatch-enabled.txt',rs.filter((r,i)=>!off.has(i)
 $('export').onclick=()=>save('querylatch-review.csv',Q.csv([['Search term','Campaign','Ad group','Matched negatives','Conversions','Cost','Conv. value','Currency code'],...filtered.map(r=>[r.term,r.campaign,r.group,r.active.map(i=>rs[i].line).join(' | '),r.conv,report.hasCost?r.cost:'',report.hasValue?r.value:'',report.currency])]),'text/csv;charset=utf-8')
 $('print').onclick=()=>window.print()
 $('agency').onclick=()=>{
-  if(location.origin!==new URL(home).origin&&!['localhost','127.0.0.1'].includes(location.hostname)){window.open(home+'?src=github#pilot','_blank','noopener,noreferrer');return}
+  if(!$('checkout-slot')){window.open(home+'?src=github#pilot','_blank','noopener,noreferrer');return}
   $('pilot').showModal()
 }
 $('close').onclick=()=>$('pilot').close()

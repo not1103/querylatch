@@ -58,3 +58,7 @@ or switch the decimal separator.|或者切換小數分隔符號。|o cambia el s
 Use one currency per report.|每份報表只可以用一種貨幣。|Usa una sola moneda por informe.|Use apenas uma moeda por relatório.|通貨を統一してください。
 Missing term or inconsistent columns at record|搜尋字詞缺失或欄數錯誤，記錄|Falta el término o hay columnas inconsistentes en la fila|Termo ausente ou colunas inconsistentes na linha|語句または列数を確認してください。行
 Check brackets, symbols or length on this negative:|請檢查括號、符號同長度：|Revisa corchetes, símbolos o longitud de la negativa:|Confira colchetes, símbolos ou tamanho da negativa:|記号や長さを確認してください：
+
+Missing conversions at record|以下記錄缺少轉換次數|Faltan conversiones en el registro|Faltam conversões no registro|コンバージョン数がありません。行
+. Enter zero only if confirmed.|。確認冇轉換先可以填 0。|. Indica cero solo si está confirmado.|. Insira zero somente se confirmado.|。ゼロと確認できた場合のみ 0 を入力してください。
+Duplicate report columns. Keep one column for each metric and dimension.|報表有重複欄位。同一項指標或維度只可以保留一欄。|Hay columnas duplicadas. Conserva una por métrica y dimensión.|Há colunas duplicadas. Mantenha uma por métrica e dimensão.|列が重複しています。各指標とディメンションには 1 列ずつ使用してください。

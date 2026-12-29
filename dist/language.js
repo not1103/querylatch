@@ -8,7 +8,7 @@ if(selector){
     if(hasInput&&!confirm(promptText[document.documentElement.lang.slice(0,2)])){selector.value=initial;return}
     const next=selector.value
     selector.value=initial
-    const href=location.protocol==='file:'?next:next==='index.html'?'./':next.replace('.html','')
+    const href=!document.getElementById('checkout-slot')?next:next==='index.html'?'./':next.replace('.html','')
     location.assign(href+location.search+(location.hash==='#demo'?'#demo':''))
   }
 }

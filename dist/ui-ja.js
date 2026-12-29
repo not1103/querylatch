@@ -14,7 +14,7 @@ function element(tag,text,cls){
   return el
 }
 function error(message=''){
-  for(const [from,to] of Object.entries({"Choose a report or paste a table first.": "レポートまたは表を入力してください。", "Include Search term and Conversions as column headers. Use CSV or tab-separated text.": "CSV または TSV に検索語句とコンバージョンの列を含めてください。", "Enter 1 to 1,000 negative keywords, one per line.": "1～1,000 件の除外語を 1 行ずつ入力してください。", "Check the number format at record": "数値の形式を確認してください。行", "or switch the decimal separator.": "または小数点を変更してください。", "Use one currency per report.": "通貨を統一してください。", "Missing term or inconsistent columns at record": "語句または列数を確認してください。行", "Check brackets, symbols or length on this negative:": "記号や長さを確認してください："}))message=message.replace(from,to)
+  for(const [from,to] of Object.entries({"Choose a report or paste a table first.": "レポートまたは表を入力してください。", "Include Search term and Conversions as column headers. Use CSV or tab-separated text.": "CSV または TSV に検索語句とコンバージョンの列を含めてください。", "Enter 1 to 1,000 negative keywords, one per line.": "1～1,000 件の除外語を 1 行ずつ入力してください。", "Check the number format at record": "数値の形式を確認してください。行", "or switch the decimal separator.": "または小数点を変更してください。", "Use one currency per report.": "通貨を統一してください。", "Missing term or inconsistent columns at record": "語句または列数を確認してください。行", "Check brackets, symbols or length on this negative:": "記号や長さを確認してください：", "Missing conversions at record": "コンバージョン数がありません。行", ". Enter zero only if confirmed.": "。ゼロと確認できた場合のみ 0 を入力してください。", "Duplicate report columns. Keep one column for each metric and dimension.": "列が重複しています。各指標とディメンションには 1 列ずつ使用してください。"}))message=message.replace(from,to)
   $('error').textContent=message
   $('error').hidden=!message
 }
@@ -179,7 +179,7 @@ $('save').onclick=()=>save('querylatch-enabled.txt',rs.filter((r,i)=>!off.has(i)
 $('export').onclick=()=>save('querylatch-review.csv',Q.csv([['Search term','Campaign','Ad group','Matched negatives','Conversions','Cost','Conv. value','Currency code'],...filtered.map(r=>[r.term,r.campaign,r.group,r.active.map(i=>rs[i].line).join(' | '),r.conv,report.hasCost?r.cost:'',report.hasValue?r.value:'',report.currency])]),'text/csv;charset=utf-8')
 $('print').onclick=()=>window.print()
 $('agency').onclick=()=>{
-  if(location.origin!==new URL(home).origin&&!['localhost','127.0.0.1'].includes(location.hostname)){window.open(home+'?src=github#pilot','_blank','noopener,noreferrer');return}
+  if(!$('checkout-slot')){window.open(home+'?src=github#pilot','_blank','noopener,noreferrer');return}
   $('pilot').showModal()
 }
 $('close').onclick=()=>$('pilot').close()

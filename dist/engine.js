@@ -65,15 +65,24 @@ globalThis.QueryLatch = (() => {
       }
     }
     if(!cols)fail('Include Search term and Conversions as column headers. Use CSV or tab-separated text.')
+    const names=rows[idx].map(x=>x.toLowerCase().replace(/\s+/g,' '))
+    if(Object.values(lookup).some(aliases=>names.filter(n=>aliases.includes(n)).length>1)){
+      fail('Duplicate report columns. Keep one column for each metric and dimension.')
+    }
     const list=[], currencies=new Set()
     let skipped=0,long=0,missing=0
     for(let i=idx+1;i<rows.length;i++){
       const row=rows[i],get=k=>row[cols[k]]||'',term=get('term')
       if(/^((?:total|totale|gesamt|totaal|suma|合計|總計|总计|합계|итого|toplam|الإجمالي)\s*[:：]|other search terms$)/i.test(term)||/^((?:total|totale|gesamt|totaal|suma|合計|總計|总计|합계|итого|toplam|الإجمالي)\s*[:：])/i.test(row[0])){skipped++;continue}
       if(row.length!==rows[idx].length||!term||term==='--'||term.length>1000)fail('Missing term or inconsistent columns at record '+(i+1)+'.')
+      if(/^(-{0,2}|—)$/.test(get('conv')))fail('Missing conversions at record '+(i+1)+'. Enter zero only if confirmed.')
       if(get('currency'))currencies.add(get('currency').toUpperCase())
+      for(const metric of ['cost','value']){
+        const code=get(metric).match(/^([A-Z]{3})(?=\s*[-0-9])|([A-Z]{3})$/)
+        if(code)currencies.add(code[1]||code[2])
+      }
       if(currencies.size>1)fail('Use one currency per report.')
-      if(['cost','value','conv'].some(k=>cols[k]>=0&&/^(-{0,2}|—)$/.test(get(k))))missing++
+      if(['cost','value'].some(k=>cols[k]>=0&&/^(-{0,2}|—)$/.test(get(k))))missing++
       const words=tokens(term)
       if(words.length>16)long++
       list.push({term,words,campaign:get('campaign'),group:get('group'),conv:number(get('conv'),i+1,decimal),cost:number(get('cost'),i+1,decimal),value:number(get('value'),i+1,decimal)})
@@ -101,7 +110,7 @@ globalThis.QueryLatch = (() => {
       if(line.startsWith('"')&&line.endsWith('"')&&line.length>1)kind='Phrase'
       if(kind!=='Broad')body=line.slice(1,-1)
       const words=tokens(body)
-      if(!words.length||words.length>16||line.length>150||/[\[\]"!,?@%\\^:;{}|~<>*=]/.test(body)||/(^|\s)-|\bOR\b/.test(body))fail('Check brackets, symbols or length on this negative: '+line.slice(0,55))
+      if(!words.length||words.length>16||line.length>150||/[\[\]"!,?@%\\^:;{}|~<>*=()`]/.test(body)||/(^|\s)-|\bOR\b/.test(body))fail('Check brackets, symbols or length on this negative: '+line.slice(0,55))
       const key=kind+' '+(kind==='Broad'?[...new Set(words)].sort():words).join(' ')
       if(!unique.has(key))unique.set(key,{line,kind,words})
     }
