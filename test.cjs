@@ -1,0 +1,60 @@
+const test = require('node:test')
+const eq = require('node:assert/strict')
+require('./dist/engine.js')
+const Q=globalThis.QueryLatch
+const example=require('node:fs').readFileSync(__dirname+'/dist/sample.csv','utf8')
+const rule=s=>Q.rules(s)[0]
+const match=(s,k)=>Q.matches(Q.tokens(s),rule(k))
+test('Google Search negative examples',()=>{
+ for(const [q,b,p,e] of [['blue tennis shoes',false,false,false],['running shoe',false,false,false],['blue running shoes',true,true,false],['shoes running',true,false,false],['running shoes',true,true,true]]){
+  eq.equal(match(q,'running shoes'),b)
+  eq.equal(match(q,'"running shoes"'),p)
+  eq.equal(match(q,'[running shoes]'),e)
+ }
+})
+test('accent, case and word limits',()=>{
+ eq(match('CAFÉ','café'));eq(!match('café','cafe'));eq(!match('sugarfree','free'))
+ eq(!match('shoe '.repeat(16)+'free','free'))
+ eq(match('shoe '.repeat(15)+'free','free'))
+ eq(!match('shoe '.repeat(15)+'free shipping','"free shipping"'))
+})
+test('parses report titles, quotes, totals and embedded line breaks',()=>{
+ const a=Q.parse('Search terms report\nJuly 1, 2026\nSearch term,Conversions,Cost\n"blue, new ""shoes""",2.5,"$1,200.01"\n"red\nshoe",1,12\nTotal: Search terms,3.5,1212.01')
+ eq.equal(a.list.length,2);eq.equal(a.list[0].cost,1200.01);eq.equal(a.skipped,1)
+ eq.equal(a.list[0].term,'blue, new "shoes"')
+})
+test('decimal comma, UTF BOM and localized headers',()=>{
+ const a=Q.parse('\ufeff搜尋字詞;轉換次數;費用\r\n鞋;0,5;1.000,05',',')
+ eq.equal(a.list[0].conv,0.5);eq.equal(a.list[0].cost,1000.05)
+ eq.equal(Q.parse('Search term\tConv.\tCost\nblue\t2\t--').missing,1)
+})
+test('invalid report or conflicting currency raises an error',()=>{
+ for(const s of ['','foo,bar\nx,y','Search term,Conversions\nx,h','Search term,Conversions\nx,1,000','Search term,Conversions,Currency code\nx,1,USD\ny,2,HKD','Search term,Conversions\n"x,2'])eq.throws(()=>Q.parse(s))
+})
+test('rules reject malformed input and deduplicate equivalents',()=>{
+ eq.equal(Q.rules('A b\nb A\n[a b]\n“a b”').length,3)
+ for(const s of ['','[foo','"','bar"','x OR y','[ ]','-word','one\ntwo\n'.repeat(20000)])eq.throws(()=>Q.rules(s))
+})
+test('sample de-duplicates rule overlap and counts newly exclusive conversions',()=>{
+ const rs=Q.rules('free\n"shoe repair"\n[used sneakers]\nfree shipping')
+ const idx=Q.index(Q.parse(example).list,rs)
+ const a=Q.audit(idx,rs)
+ eq.deepEqual([a.total,a.conv,a.hits.length,a.value,a.zeroCost],[45,18,8,1730,198.5])
+ eq.equal(a.stats[0].unique,4)
+ eq.equal(Q.audit(idx,rs,new Set([0])).conv,14)
+ eq.equal(Q.audit(idx,rs,new Set([0,3])).conv,4)
+ eq.equal(Q.audit(idx,rs,new Set([0,1,2,3])).hits.length,0)
+})
+test('narrow exact list keeps the sample zero-conversion spend',()=>{
+ const rs=Q.rules('[free running shoes]\n[cheap shoe repair]\n[used sneakers]')
+ const a=Q.audit(Q.index(Q.parse(example).list,rs),rs)
+ eq.deepEqual([a.conv,a.hits.length,a.zeroCost],[0,3,198.5])
+})
+test('quote escape, spreadsheet formulas and signed numeric cells',()=>{
+ eq.equal(Q.csv([[' =X','@x','"ok"',-2]]),'\ufeff"\' =X","\'@x","""ok""","-2"')
+})
+test('50,000 rows × 1,000 negatives',()=>{
+ const data=Q.parse('Search term,Conversions\n'+Array.from({length:50000},(_,i)=>'term '+i%1000+',1').join('\n'))
+ const rs=Q.rules(Array.from({length:1000},(_,i)=>'[term '+i+']').join('\n'))
+ eq.equal(Q.audit(Q.index(data.list,rs),rs).hits.length,50000)
+})

@@ -1,0 +1,49 @@
+# QueryLatch · Google Ads negative keyword checker
+
+[**Try the sample**](https://querylatch.noblebag4.chatgpt.site/?src=github#demo) · [Run a local audit](https://querylatch.noblebag4.chatgpt.site/?src=github) · [Download the sample CSV](dist/sample.csv)
+
+A broad negative for `free` also catches “running shoes free shipping”. Before you apply a list, replay a Google Search terms CSV in your browser. No sign-in or Google Ads API access required. Your report stays on your device.
+
+![QueryLatch negative keyword simulator](dist/card.png)
+
+## A 30-second experiment
+
+In the fictional shoe store example, four negatives match 18 historical conversions. Disable `free`. The total falls to 14, even though that rule alone matches 15. Eleven conversions still match other negatives. The **exclusive** count tells you what a single change actually affects.
+
+Try replacing the list with these three exact negatives.
+
+```text
+[free running shoes]
+[cheap shoe repair]
+[used sneakers]
+```
+
+The revised sample matches three historical rows costing USD 198.50 and zero conversions. Spend is historical. No savings are implied.
+
+## Use your data
+
+1. Download a Search terms report for one account, one date range and one currency. Include **Search term** and **Conversions**. Optional columns are **Campaign**, **Ad group**, **Cost**, **Conv. value** and **Currency code**.
+2. Choose the report or paste a table. Enter one negative per line, using `broad`, `"phrase"` or `[exact]` notation. Choose a decimal separator.
+3. Select the campaign and ad group where the list will apply. Check individual matches, disable rules, and export the active list and review CSV separately.
+4. Review any changes in Google Ads yourself. This tool cannot modify an account.
+
+## Run offline
+
+Download the release ZIP, unzip it and open **index.html**. From a checkout, open **dist/index.html**. No package install, remote fonts or build step. The optional agency enquiry opens the hosted site. No report data travels with it.
+
+For a local server and engine tests, use Python 3 and Node.js 20+.
+
+```sh
+node --test test.cjs
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
+
+Open http://127.0.0.1:8080/. The free browser app lives in this repository. The hosted contact endpoint is separate.
+
+## Boundaries
+
+Literal Search simulation only. Broad uses all words in any order. Phrase requires a contiguous sequence. Exact requires the full normalized query. The first 16 words are used for broad and phrase. Misspellings, punctuation, languages without spaces and omitted low-volume terms may differ from Google. Use up to 50,000 rows, 1,000 negatives and 12 MB per file. Heavy overlaps may need smaller batches.
+
+[Google's matching guidance](https://support.google.com/google-ads/answer/2453972?hl=en) · [Report documentation](https://support.google.com/google-ads/answer/2472708?hl=en)
+
+Share feedback through Issues using fictional examples only. Never post client data. QueryLatch is independent of Google.
