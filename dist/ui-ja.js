@@ -1,4 +1,4 @@
-const sample="Search term,Campaign,Ad group,Conversions,Cost,Conv. value,Currency code\nrunning shoes free shipping,Footwear,Running,8,146.50,920,USD\nfree running shoes,Footwear,Running,0,92.00,0,USD\nbest shoes with free delivery,Footwear,Everyday,4,72.20,385,USD\nshoe repair kit,Care,Accessories,3,55,168,USD\ncheap shoe repair,Care,Accessories,0,38.50,0,USD\nused sneakers,Footwear,Everyday,0,68,0,USD\nfree shoe repair guide,Care,Accessories,1,21,37,USD\nfree shipping sneakers,Footwear,Everyday,2,50,220,USD\nnew running shoes,Footwear,Running,21,284,2900,USD\nleather care cream,Care,Accessories,6,89,320,USD\n";
+const sample="検索語句,キャンペーン,広告グループ,コンバージョン,費用,コンバージョン値,通貨コード\nランニングシューズ 送料 無料,シューズ,ランニング,8,146.50,920,USD\n無料 ランニングシューズ,シューズ,ランニング,0,92.00,0,USD\n人気の靴 配送 無料,シューズ,普段使い,4,72.20,385,USD\n靴 修理 キット,ケア,用品,3,55,168,USD\n格安 靴 修理,ケア,用品,0,38.50,0,USD\n中古 スニーカー,シューズ,普段使い,0,68,0,USD\n無料 靴 修理 ガイド,ケア,用品,1,21,37,USD\nスニーカー 送料 無料,シューズ,普段使い,2,50,220,USD\n新作 ランニングシューズ,シューズ,ランニング,21,284,2900,USD\n革用 クリーム,ケア,用品,6,89,320,USD\n"
 'use strict';
 const $=id=>document.getElementById(id),Q=QueryLatch
 const fmt=x=>x.toLocaleString('ja',{maximumFractionDigits:4})
@@ -32,7 +32,7 @@ function reset(){
   sourceName=''
   $('filename').textContent="CSV を選択またはドロップ"
   for(const id of ['file','report','neg'])$(id).value=''
-  $('decimal').value='.';$('only').checked=false
+  $('decimal').value=".";$('only').checked=false
   report=rs=indexed=analysis=filtered=proposal=null;$('narrow').open=false;scope=[];off.clear()
   for(const id of ['alternative','printscope','printnote','source','rules','hits','campaign','group','metrics','note'])$(id).replaceChildren()
   $('run').disabled=false;mode(false);error();count();edit()
@@ -70,7 +70,7 @@ $('edit').onclick=edit
 $('demo').onclick=()=>{
   if(($('report').value||$('neg').value)&&!confirm("入力内容をサンプルに置き換えますか？"))return
   reset();$('report').value=sample;sourceName="サンプル";$('filename').textContent="サンプル・靴店"
-  $('neg').value='free\n"shoe repair"\n[used sneakers]\nfree shipping'
+  $('neg').value="無料\n\"靴 修理\"\n[中古 スニーカー]\n送料 無料"
   count();run()
 }
 function options(id,records,field){

@@ -22,7 +22,7 @@ Restore all four rules. Open **Compare an exact-only draft** to generate and rep
 
 The revised sample matches three historical rows costing USD 198.50 and zero conversions. Spend is historical. No savings are implied.
 
-[See a sample agency report](https://querylatch.noblebag4.chatgpt.site/agency) for a client-facing example with a reviewer note and top matching searches.
+[Compare three agency reports](https://querylatch.noblebag4.chatgpt.site/agency) made from the same fictional CSV. Treat all four exclusions as account-wide for 18 matched conversions. Apply the actual campaign and ad group targets for 14. Disable the Shipping list and 12 remain. These are example reports from the separate agency edition.
 
 ## Use your data
 
@@ -47,9 +47,9 @@ Open http://127.0.0.1:8080/. The free browser app lives in this repository. The 
 ## International reports
 
 - Select the language before loading a report. Switching languages clears the workspace after confirmation.
-- Change the decimal separator for comma-based exports like 1.234,56. Keep the default point for 1,234.56. Do not mix currencies in a file. A blank conversion count stops the audit. Enter 0 only for a confirmed zero. Keep one column per metric.
+- Choose the comma for 1.234,56 or the point for 1,234.56. Spanish and Portuguese default to a comma. Do not mix currencies in a file. A blank conversion count stops the audit. Enter 0 only for a confirmed zero. Keep one column per metric.
 - The included [heading list](translations/headings.txt) extends the standard English and Chinese names with localized aliases. Rename an unrecognized heading in a copy of your file.
-- Chinese, Japanese and Thai use browser word segmentation when available. Review brand names and compound words manually. English sample data is shared across languages.
+- Chinese, Japanese and Thai use browser word segmentation when available. Review brand names and compound words manually. Each language includes its own sample CSV, negative list and illustrated calculations in the matching guide. All sample amounts are fictional USD.
 - The published app requires no build. To regenerate translations after editing the English interface, use Python 3 with beautifulsoup4 installed and run `python3 translations/build.py` from the repository root.
 
 ## Boundaries

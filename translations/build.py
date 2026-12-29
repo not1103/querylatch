@@ -1,6 +1,9 @@
 from bs4 import BeautifulSoup
 from pathlib import Path
 import json,re
+import sys
+sys.dont_write_bytecode=True
+from localcases import generate
 root=Path(__file__).resolve().parent
 d=root.parent/'dist'
 langs={'en':'English','zh':'繁體中文','es':'Español','pt':'Português','ja':'日本語'}
@@ -24,6 +27,7 @@ def flags(body,lang):
  return body.replace('</head>','<!--lang-->'+links+'<script src="language.js" defer></script><!--endlang--></head>').replace('<button class="outline" id="agency">','<!--lang-->'+menu+'<!--endlang--><button class="outline" id="agency">')
 (d/'index.html').write_text(flags(base,'en'))
 for n,k in enumerate(list(langs)[1:]):
+ sample,rule_sample,dec,preview=generate(d,k,locs[n+1],origin)
  soup=BeautifulSoup(base,'html.parser')
  texts=soup.find_all(string=True)
  mapping={}
@@ -41,6 +45,12 @@ for n,k in enumerate(list(langs)[1:]):
  soup.find('meta',property='og:title')['content']=pages['5'][n]
  soup.find('meta',property='og:description')['content']=pages['23'][n]
  soup.find(id='report')['aria-label']=pages['32'][n]
+ soup.find(id='report')['placeholder']=preview
+ soup.find(id='neg')['placeholder']=rule_sample
+ for a in soup.find_all('a',href=True):
+  a['href']={'index.html':k+'.html','guide.html':'guide-'+k+'.html','privacy.html':'guide-'+k+'.html#privacy','sample.csv':'sample-'+k+'.csv'}.get(a['href'],a['href'])
+ if dec==',':
+  soup.find(id='decimal').find('option',value=',')['selected']=''
  soup.find(id='close')['aria-label']=['關閉','Cerrar','Fechar','閉じる'][n]
  soup.find('script',src='ui.js')['src']='ui-'+k+'.js'
  body=str(soup).replace('<button class="outline" id="agency">','<button class="outline" id="agency">')
@@ -62,9 +72,16 @@ for n,k in enumerate(list(langs)[1:]):
  js=js.replace("+' · converting rows only'","+"+json.dumps(" · "+mapping['converting rows only'],ensure_ascii=False))
  errors={key:val for key,val in mapping.items() if key in (d/'engine.js').read_text() and len(key)>14}
  js=js.replace("  $('error').textContent=message","  for(const [from,to] of Object.entries("+json.dumps(errors,ensure_ascii=False)+"))message=message.replace(from,to)\n  $('error').textContent=message")
+ js='const sample='+json.dumps(sample,ensure_ascii=False)+'\n'+js.split('\n',1)[1]
+ old="""$('neg').value='free\\n"shoe repair"\\n[used sneakers]\\nfree shipping'"""
+ assert old in js
+ js=js.replace(old,"$('neg').value="+json.dumps(rule_sample,ensure_ascii=False))
+ js=js.replace("$('decimal').value='.'","$('decimal').value="+json.dumps(dec))
  (d/('ui-'+k+'.js')).write_text(js)
 p=d/'sitemap.xml'
 xml=p.read_text().split('</urlset>')[0]
 for k in list(langs)[1:]:
  if '<loc>'+origin+k+'</loc>' not in xml:xml+='<url><loc>'+origin+k+'</loc></url>'
+for k in list(langs)[1:]:
+ if '<loc>'+origin+'guide-'+k+'</loc>' not in xml:xml+='<url><loc>'+origin+'guide-'+k+'</loc></url>'
 p.write_text(xml+'</urlset>')

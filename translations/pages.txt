@@ -54,7 +54,7 @@
 108|下載示例 CSV|Descargar CSV de ejemplo|Baixar CSV de exemplo|サンプル CSV
 110|衝突代表咩？|¿Qué significa un conflicto?|O que é um conflito?|競合とは何ですか？
 111|擬加入嘅否定字命中過往搜尋。結果只係模擬，請覆核活動範圍、分詞同轉換質素，唔可以當作收入預測。|Una negativa coincide con una búsqueda pasada. Revisa la campaña y la calidad de las conversiones. Es una simulación, sin previsión de ingresos.|Uma negativa corresponde a uma pesquisa anterior. Confira o escopo e a qualidade das conversões. O resultado é uma simulação sem previsão de receita.|過去の検索が除外条件に該当しています。キャンペーンと単語の区切り、コンバージョンの質をご確認ください。収益予測は行いません。
-112|比對規則（英文）|Reglas (inglés)|Regras (inglês)|判定方法（英語）
+112|比對規則|Reglas de concordancia|Regras de correspondência|判定方法
 114|會唔會連接我嘅 Google Ads 帳戶？|¿Se conecta a Google Ads?|A ferramenta acessa o Google Ads?|Google 広告のアカウントに接続しますか？
 115|唔會。報表同否定字只喺瀏覽器處理，清除資料或關閉分頁就會清走。代理商查詢表格會另外傳送聯絡資料。|No. El informe y las negativas se procesan localmente. Cierra la pestaña o borra los datos. Solo el formulario opcional envía datos de contacto.|Não. Os dados ficam na memória do navegador. Limpe os dados ou feche a aba. O formulário opcional envia os dados de contato separadamente.|接続しません。レポートはブラウザ内で処理します。消去するにはタブを閉じます。任意の問い合わせフォームでは連絡先を送信します。
 116|私隱聲明|Privacidad|Privacidade|プライバシー
@@ -65,7 +65,7 @@
 123|複製工具連結|Copiar enlace|Copiar link|リンクをコピー
 126|代理商試用計劃|PILOTO PARA AGENCIAS|PILOTO PARA AGÊNCIAS|代理店向けプラン
 127|加入你嘅品牌|Añade tu marca|Use sua marca|自社のブランドで作成
-129|英文離線版支援自訂標誌、報表欄名同可列印嘅客戶報告。|La edición sin conexión en inglés incluye tu logo, encabezados personalizados e informes imprimibles.|A edição offline em inglês inclui logotipo, cabeçalhos personalizados e relatórios para impressão.|英語版のオフラインツールでロゴ、CSV の列名、印刷用レポートを設定できます。
+129|英文離線版可以按活動同群組覆核多份清單，自訂標誌、報表欄名同客戶報告。|La edición en inglés permite revisar varias listas por campaña y grupo de anuncios, personalizar columnas e imprimir informes con tu marca.|A edição em inglês permite revisar listas por campanha e grupo, personalizar colunas e imprimir relatórios com sua marca.|英語版では複数のリストをキャンペーンと広告グループ別に検証し、列名を設定して自社ロゴ入りレポートを印刷できます。
 130|建議一次性收費 US$499|Precio propuesto · pago único de US$499|Preço proposto · US$499 uma vez|予定価格 · 買い切り 499 米ドル
 131|一間代理商、一款範本。查詢免費。|Una agencia y una plantilla. Consultar es gratis.|Uma agência e um modelo. Consulta gratuita.|1 社、テンプレート 1 点。お問い合わせは無料です。
 133|預覽英文報告|Ver ejemplo en inglés|Ver exemplo em inglês|英語版のサンプルを見る

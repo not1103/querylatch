@@ -85,7 +85,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue);vertical-al
 .rule{padding:12px 4px;border-top:1px solid var(--line);flex-wrap:wrap;gap:10px}
 .rule b{margin-right:auto}
 .rule span:last-child{min-width:110px;text-align:right}
-.rule:has(:not(:checked)) b{text-decoration:line-through;color:var(--muted)}
+.rule:has(input:not(:checked)) b{text-decoration:line-through;color:var(--muted)}
 .end{justify-content:flex-end}
 .scroll{overflow:auto}
 table{border-collapse:collapse;width:100%;min-width:610px;font-size:.93rem;font-variant-numeric:tabular-nums}
@@ -152,3 +152,24 @@ nav{gap:6px}
 .logo{font-size:1.04rem}.logo img{width:23px;height:23px}
 nav .outline{padding:7px 5px;font-size:.75rem}.locale select{max-width:93px}
 }
+.sample-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 16px}
+.sample-steps button{padding:18px 20px;border:1px solid var(--line);border-radius:14px;text-align:left;background:white;line-height:1.35;font-size:.9rem;color:var(--muted);font-weight:500;transition:background-color .15s}
+.sample-steps button:hover{border-color:var(--blue)}
+.sample-steps button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 4px 12px #0c38cf24}
+.sample-steps span{font-size:1.03rem;font-weight:700;display:block;margin-bottom:8px}
+.sample-steps b{font-size:1.65rem;margin-right:4px;letter-spacing:-.04em}
+#case-caption{padding:10px 16px;border-left:3px solid var(--blue);line-height:1.5;font-size:1rem;min-height:4em}
+.case-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:16px 0}
+article .case-cta a.primary{margin:0}
+.case-price{font-size:.94rem;color:var(--muted)}
+.agency .report td:nth-child(-n+2){overflow-wrap:anywhere}
+.agency .report h1{letter-spacing:-.03em}
+@media(max-width:700px){
+.sample-steps{grid-template-columns:1fr;gap:6px;margin-top:16px}
+.sample-steps button{padding:10px 12px;display:flex;align-items:center;gap:4px;font-size:.78rem}
+.sample-steps span{flex:1;margin:0 4px 0 0;font-size:.92rem}
+.sample-steps b{font-size:1.12rem;margin:0}
+.case-cta{gap:10px}
+#case-caption{padding:8px 10px}
+}
+@media print{.agency .report[hidden]{display:none!important}.agency .report{overflow:visible;box-shadow:none;border:0;padding:0}.agency .report th,.agency .report td{font-size:9pt;padding:6px}}

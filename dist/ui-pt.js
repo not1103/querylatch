@@ -1,4 +1,4 @@
-const sample="Search term,Campaign,Ad group,Conversions,Cost,Conv. value,Currency code\nrunning shoes free shipping,Footwear,Running,8,146.50,920,USD\nfree running shoes,Footwear,Running,0,92.00,0,USD\nbest shoes with free delivery,Footwear,Everyday,4,72.20,385,USD\nshoe repair kit,Care,Accessories,3,55,168,USD\ncheap shoe repair,Care,Accessories,0,38.50,0,USD\nused sneakers,Footwear,Everyday,0,68,0,USD\nfree shoe repair guide,Care,Accessories,1,21,37,USD\nfree shipping sneakers,Footwear,Everyday,2,50,220,USD\nnew running shoes,Footwear,Running,21,284,2900,USD\nleather care cream,Care,Accessories,6,89,320,USD\n";
+const sample="Termo de pesquisa;Campanha;Grupo de anúncios;Conversões;Custo;Valor de conversão;Código da moeda\ntênis de corrida com frete grátis;Calçados;Corrida;8;146,50;920;USD\ntênis de corrida grátis;Calçados;Corrida;0;92,00;0;USD\nmelhores sapatos com entrega grátis;Calçados;Dia a dia;4;72,20;385;USD\nkit de conserto de calçados;Cuidados;Acessórios;3;55;168;USD\nconserto de calçados barato;Cuidados;Acessórios;0;38,50;0;USD\ntênis usados;Calçados;Dia a dia;0;68;0;USD\nguia grátis de conserto de calçados;Cuidados;Acessórios;1;21;37;USD\nfrete grátis para tênis;Calçados;Dia a dia;2;50;220;USD\ntênis de corrida novos;Calçados;Corrida;21;284;2900;USD\ncreme para couro;Cuidados;Acessórios;6;89;320;USD\n"
 'use strict';
 const $=id=>document.getElementById(id),Q=QueryLatch
 const fmt=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:4})
@@ -32,7 +32,7 @@ function reset(){
   sourceName=''
   $('filename').textContent="Selecione ou arraste um CSV"
   for(const id of ['file','report','neg'])$(id).value=''
-  $('decimal').value='.';$('only').checked=false
+  $('decimal').value=",";$('only').checked=false
   report=rs=indexed=analysis=filtered=proposal=null;$('narrow').open=false;scope=[];off.clear()
   for(const id of ['alternative','printscope','printnote','source','rules','hits','campaign','group','metrics','note'])$(id).replaceChildren()
   $('run').disabled=false;mode(false);error();count();edit()
@@ -70,7 +70,7 @@ $('edit').onclick=edit
 $('demo').onclick=()=>{
   if(($('report').value||$('neg').value)&&!confirm("Substituir os dados pelo exemplo?"))return
   reset();$('report').value=sample;sourceName="Exemplo";$('filename').textContent="Exemplo · calçados"
-  $('neg').value='free\n"shoe repair"\n[used sneakers]\nfree shipping'
+  $('neg').value="grátis\n\"conserto de calçados\"\n[tênis usados]\nfrete grátis"
   count();run()
 }
 function options(id,records,field){

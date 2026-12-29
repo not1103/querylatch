@@ -102,3 +102,18 @@ test('ambiguous aliases, conflicting explicit currency amounts and invalid symbo
  eq.equal(Q.parse('Search term,Conversions,Cost\nfoo,1,USD 42').currency,'USD')
  for(const line of ['free (shipping)','cheap`sale','abc)'])eq.throws(()=>Q.rules(line))
 })
+test('localized reports, rule sets and downloadable CSV files agree',()=>{
+ const fs=require('node:fs')
+ for(const lang of ['zh','es','pt','ja']){
+  const js=fs.readFileSync(__dirname+'/dist/ui-'+lang+'.js','utf8')
+  const sample=JSON.parse(js.split('\n')[0].slice('const sample='.length))
+  eq.equal(sample,fs.readFileSync(__dirname+'/dist/sample-'+lang+'.csv','utf8').replace(/^\uFEFF/,''))
+  const rs=Q.rules(JSON.parse(js.split('\n').find(s=>s.includes("  $('neg').value=")).split('value=')[1]))
+  const rows=Q.parse(sample,['es','pt'].includes(lang)?',':'.').list,idx=Q.index(rows,rs)
+  const original=Q.audit(idx,rs),changed=Q.audit(idx,rs,new Set([0]))
+  eq.deepEqual([original.total,original.conv,original.stats[0].conv,original.stats[0].unique,changed.conv],[45,18,15,4,14],lang)
+  const draft=Q.rules(Q.narrow(rows,original.hits).alternatives.join('\n'))
+  const narrow=Q.audit(Q.index(rows,draft),draft)
+  eq.deepEqual([draft.length,narrow.hits.length,narrow.conv,narrow.zeroCost],[3,3,0,198.5])
+ }
+})
