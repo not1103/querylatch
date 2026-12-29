@@ -1,0 +1,76 @@
+5|Google Ads 否定關鍵字衝突檢查工具|Detector de conflictos de palabras clave negativas de Google Ads|Verificador de palavras-chave negativas do Google Ads|Google 広告の除外キーワード競合チェック
+13|使用說明|Guía|Guia|使い方
+14|代理商版|Agencias|Agências|代理店向け
+17|GOOGLE ADS / 搜尋廣告|GOOGLE ADS / BÚSQUEDA|GOOGLE ADS / PESQUISA|GOOGLE 広告 / 検索
+19|加否定關鍵字之前|Antes de excluir,|Antes de excluir,|除外キーワードの
+21|先檢查有冇誤封|comprueba el impacto.|confira o impacto.|影響を事前に確認
+23|用過往嘅搜尋報表，睇吓邊啲帶來轉換嘅搜尋會被排除。|Descubre qué búsquedas con conversiones podrían quedar excluidas.|Veja quais pesquisas que geraram conversões poderiam ser bloqueadas.|過去にコンバージョンを獲得した検索語句が除外されないか確認できます。
+26|檢查否定字清單|Revisar negativas|Revisar negativas|除外リストの確認
+28|試用示例|Probar ejemplo|Ver exemplo|サンプルで試す
+31|搜尋字詞報表|Informe de búsquedas|Relatório de pesquisa|検索語句レポート
+32|貼上表格|Pegar tabla|Colar tabela|表を貼り付け
+35|揀選或拖放 CSV 檔案|Elige o arrastra un CSV|Selecione ou arraste um CSV|CSV を選択またはドロップ
+36|CSV 或 TSV · 上限 12 MB|CSV o TSV · máx. 12 MB|CSV ou TSV · até 12 MB|CSV または TSV・最大 12 MB
+39|必填欄位|Columnas obligatorias|Colunas obrigatórias|必須列
+40|搜尋字詞|Término de búsqueda|Termo de pesquisa|検索語句
+41|同|y|e|と
+42|轉換次數|Conversiones|Conversões|コンバージョン
+45|擬加入嘅否定關鍵字|Negativas propuestas|Negativas propostas|追加予定の除外キーワード
+46|0 個關鍵字|0 palabras|0 palavras|0 件
+49|每行一個 · 廣泛|Una por línea · amplia|Uma por linha · ampla|1 行に 1 件・部分一致
+50|"詞組"|"frase"|"frase"|"フレーズ一致"
+52|[完全]|[exacta]|[exata]|[完全一致]
+55|小數分隔符號|Separador decimal|Separador decimal|小数点
+56|點 (1.50)|Punto (1.50)|Ponto (1.50)|ピリオド (1.50)
+57|逗號 (1,50)|Coma (1,50)|Vírgula (1,50)|カンマ (1,50)
+58|清除資料|Borrar datos|Limpar dados|データを消去
+61|報表只喺呢個瀏覽器處理|Tu informe se procesa en este navegador|O relatório fica neste navegador|レポートはブラウザ内で処理
+62|檢查衝突|Comprobar|Verificar|競合を確認
+66|檢查結果|Resultados|Resultados|チェック結果
+67|修改輸入|Editar datos|Editar dados|入力を編集
+69|廣告活動|Campaña|Campanha|キャンペーン
+70|廣告群組|Grupo de anuncios|Grupo de anúncios|広告グループ
+74|比較改動|Simular cambios|Simular alterações|変更をシミュレーション
+75|全部啟用|Activar todas|Ativar todas|すべて有効にする
+77|取消勾選可以模擬移除一條規則。「獨有」指只命中呢一條啟用規則嘅轉換。上方總數每行只計一次。|Desmarca una negativa para simular su retirada. Las conversiones exclusivas solo coinciden con esa regla activa. Los totales cuentan cada fila una vez.|Desmarque uma negativa para simular a remoção. Conversões exclusivas correspondem apenas a essa regra ativa. Cada linha conta uma vez no total.|チェックを外すと削除後の結果を確認できます。単独の数値はその有効なルールのみに該当するコンバージョンです。合計は各行を一度だけ数えます。
+79|儲存已啟用清單|Guardar lista activa|Salvar lista ativa|有効なリストを保存
+81|比較完全比對草稿|Comparar borrador de concordancia exacta|Comparar rascunho de correspondência exata|完全一致のみの候補と比較
+83|只列出冇轉換嘅搜尋。排除範圍內曾有轉換、過長或含不支援符號嘅詞。採用前請核對轉換延遲、搜尋意圖及未列出嘅搜尋。|Prueba negativas exactas de búsquedas sin conversiones. Se omiten términos con conversiones en el ámbito elegido, demasiado largos o con símbolos no admitidos. Revisa la intención, el retraso de conversión y las búsquedas omitidas.|Teste negativas exatas para pesquisas sem conversões. Omitimos termos com conversões no escopo, muito longos ou com símbolos incompatíveis. Confira a intenção, o atraso nas conversões e as consultas ocultas.|対象範囲内でコンバージョンがない検索のみを候補にします。長すぎる語句と非対応の記号は除きます。適用前に計測の遅延、検索意図、未掲載の語句を確認してください。
+85|下載草稿作核對|Descargar borrador|Baixar rascunho|候補をダウンロード
+87|命中嘅搜尋|Búsquedas coincidentes|Pesquisas correspondentes|該当する検索
+88|匯出 CSV|Exportar CSV|Exportar CSV|CSV を出力
+90|只顯示有轉換嘅搜尋|Solo con conversiones|Apenas com conversões|コンバージョンありのみ
+92|搜尋字詞|Búsqueda|Pesquisa|検索語句
+93|命中規則|Reglas|Regras|該当ルール
+94|轉換|Conv.|Conv.|CV
+95|費用|Coste|Custo|費用
+96|價值|Valor|Valor|価値
+98|上一頁|Anterior|Anterior|前へ
+99|下一頁|Siguiente|Próxima|次へ
+102|列印摘要|Imprimir resumen|Imprimir resumo|概要を印刷
+103|重新開始|Reiniciar|Recomeçar|最初から
+106|點樣下載報表？|¿Cómo obtengo el informe?|Como baixar o relatório?|レポートの入手方法
+107|喺 Google Ads 下載同一帳戶、同一期間嘅搜尋字詞 CSV。建議包括搜尋字詞、轉換次數、費用、轉換價值、廣告活動及廣告群組。每次用一種貨幣。|Descarga un CSV de términos de búsqueda de una cuenta y un periodo. Incluye términos, conversiones, coste, valor, campaña y grupo si están disponibles. Usa una moneda.|Baixe o CSV de termos de pesquisa de uma conta e período. Inclua termos, conversões, custo, valor, campanha e grupo quando disponíveis. Use uma só moeda.|Google 広告で同一アカウント・同一期間の検索語句 CSV を取得します。可能なら費用、コンバージョン値、キャンペーン、広告グループを追加し、通貨を統一します。
+108|下載示例 CSV|Descargar CSV de ejemplo|Baixar CSV de exemplo|サンプル CSV
+110|衝突代表咩？|¿Qué significa un conflicto?|O que é um conflito?|競合とは何ですか？
+111|擬加入嘅否定字命中過往搜尋。結果只係模擬，請覆核活動範圍、分詞同轉換質素，唔可以當作收入預測。|Una negativa coincide con una búsqueda pasada. Revisa la campaña y la calidad de las conversiones. Es una simulación, sin previsión de ingresos.|Uma negativa corresponde a uma pesquisa anterior. Confira o escopo e a qualidade das conversões. O resultado é uma simulação sem previsão de receita.|過去の検索が除外条件に該当しています。キャンペーンと単語の区切り、コンバージョンの質をご確認ください。収益予測は行いません。
+112|比對規則（英文）|Reglas (inglés)|Regras (inglês)|判定方法（英語）
+114|會唔會連接我嘅 Google Ads 帳戶？|¿Se conecta a Google Ads?|A ferramenta acessa o Google Ads?|Google 広告のアカウントに接続しますか？
+115|唔會。報表同否定字只喺瀏覽器處理，清除資料或關閉分頁就會清走。代理商查詢表格會另外傳送聯絡資料。|No. El informe y las negativas se procesan localmente. Cierra la pestaña o borra los datos. Solo el formulario opcional envía datos de contacto.|Não. Os dados ficam na memória do navegador. Limpe os dados ou feche a aba. O formulário opcional envia os dados de contato separadamente.|接続しません。レポートはブラウザ内で処理します。消去するにはタブを閉じます。任意の問い合わせフォームでは連絡先を送信します。
+116|私隱聲明|Privacidad|Privacidade|プライバシー
+119|QueryLatch · 獨立工具|QueryLatch · Herramienta independiente|QueryLatch · Ferramenta independente|QueryLatch · 独立ツール
+120|指南|Guía|Guia|ガイド
+121|代理商報告示例|Informe de agencia|Relatório de agência|代理店向けサンプル
+122|私隱聲明|Privacidad|Privacidade|プライバシー
+123|複製工具連結|Copiar enlace|Copiar link|リンクをコピー
+126|代理商試用計劃|PILOTO PARA AGENCIAS|PILOTO PARA AGÊNCIAS|代理店向けプラン
+127|加入你嘅品牌|Añade tu marca|Use sua marca|自社のブランドで作成
+129|英文離線版支援自訂標誌、報表欄名同可列印嘅客戶報告。|La edición sin conexión en inglés incluye tu logo, encabezados personalizados e informes imprimibles.|A edição offline em inglês inclui logotipo, cabeçalhos personalizados e relatórios para impressão.|英語版のオフラインツールでロゴ、CSV の列名、印刷用レポートを設定できます。
+130|建議一次性收費 US$499|Precio propuesto · pago único de US$499|Preço proposto · US$499 uma vez|予定価格 · 買い切り 499 米ドル
+131|一間代理商、一款範本。查詢免費。|Una agencia y una plantilla. Consultar es gratis.|Uma agência e um modelo. Consulta gratuita.|1 社、テンプレート 1 点。お問い合わせは無料です。
+133|預覽英文報告|Ver ejemplo en inglés|Ver exemplo em inglês|英語版のサンプルを見る
+134|工作電郵|Correo de trabajo|E-mail de trabalho|仕事用メール
+135|管理帳戶數目|Cuentas gestionadas|Contas gerenciadas|管理アカウント数
+140|我同意就呢個計劃收到聯絡。|Acepto recibir información sobre este piloto.|Aceito contato sobre este piloto.|このプランについての連絡を希望します。
+141|私隱聲明|Privacidad|Privacidade|プライバシー
+142|索取詳情|Solicitar detalles|Solicitar detalhes|詳細を問い合わせる

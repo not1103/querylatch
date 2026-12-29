@@ -71,3 +71,18 @@ test('sample exact draft replays the retained cost',()=>{
  const b=Q.audit(Q.index(rows,exact),exact)
  eq.deepEqual([exact.length,b.conv,b.zeroCost],[3,0,198.5])
 })
+test('international exports with accented headers, decimal commas and totals',()=>{
+ const es=Q.parse('Término de búsqueda;Conversiones;Coste;Campaña;Grupo de anuncios\nviaje;3,4;5.001,20 €;Madrid;Sur\nTotal: Búsquedas;3,4;5.001,20 €;;',',')
+ eq.deepEqual([es.list[0].campaign,es.list[0].group,es.list[0].cost,es.skipped],['Madrid','Sur',5001.2,1])
+ const pt=Q.parse('Termo de pesquisa;Conversões;Custo\nsão paulo;2;R$ 120,70',',')
+ eq.equal(pt.list[0].cost,120.7)
+ const fr=Q.parse('Terme de recherche;Conversions;Coût\nété;2;1\u202f000,22 €',',')
+ eq.equal(fr.list[0].cost,1000.22)
+ eq.equal(Q.parse('Suchbegriff,Conversions,Kosten\nschuh,1,10').list[0].cost,10)
+ eq.equal(Q.parse('Search term,Conversions,Cost\ncoffee,3,"₹1,25,000.20"').list[0].cost,125000.2)
+})
+test('CJK segmentation, full-width notation and localized summaries',()=>{
+ const jp=Q.parse('検索語句,コンバージョン,費用\n東京の靴修理,3,￥800\n合計: 検索語句,3,￥800')
+ eq.equal(jp.skipped,1);eq.equal(jp.list[0].cost,800)
+ eq(match('東京の靴修理','「靴修理」'));eq(match('香港免費送貨','免費'));eq(!match('香港免費送貨','［免費］'))
+})

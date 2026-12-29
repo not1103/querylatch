@@ -35,13 +35,16 @@ globalThis.QueryLatch = (() => {
     group:['ad group','ad group name','廣告群組','广告组'],
     currency:['currency code','currency','貨幣代碼','币种代码','货币代码']
   }
+  const extraHeaders={"term": ["término de búsqueda", "términos de búsqueda", "termo de pesquisa", "termos de pesquisa", "検索語句", "検索クエリ", "suchbegriff", "terme de recherche", "termine di ricerca", "zoekterm", "wyszukiwane hasło", "검색어", "поисковый запрос", "arama terimi", "مصطلح البحث"], "conv": ["conversiones", "conversões", "コンバージョン", "コンバージョン数", "conversioni", "conversies", "konwersje", "전환수", "конверсии", "dönüşümler", "الإحالات الناجحة"], "cost": ["coste", "costo", "custo", "費用", "kosten", "coût", "koszt", "비용", "расходы", "maliyet", "التكلفة"], "value": ["valor de conv.", "valor de conversión", "valor de conversión total", "valor de conversão", "valor da conversão", "valor conv.", "コンバージョン値", "conv.-wert", "valeur de conv.", "valore conv.", "conv.waarde", "wartość konw.", "전환 가치", "ценность конв."], "campaign": ["campaña", "campanha", "キャンペーン", "kampagne", "campagne", "campagna", "kampania", "캠페인", "кампания", "kampanya", "الحملة"], "group": ["grupo de anuncios", "grupo de anúncios", "広告グループ", "anzeigengruppe", "groupe d'annonces", "gruppo di annunci", "advertentiegroep", "grupa reklam", "광고그룹", "группа объявлений", "reklam grubu", "المجموعة الإعلانية"], "currency": ["código de moneda", "código da moeda", "código de moeda", "通貨コード", "währungscode", "code de la devise", "codice valuta", "valutacode", "kod waluty", "통화 코드", "код валюты", "para birimi kodu", "رمز العملة"]}
+  for(const [k,v] of Object.entries(extraHeaders))lookup[k].push(...v)
   function columns(row){
     const names=row.map(x=>x.toLowerCase().replace(/\s+/g,' '))
     return Object.fromEntries(Object.entries(lookup).map(([k,v])=>[k,names.findIndex(x=>v.includes(x))]))
   }
   function number(v,line,decimal){
     if(!v||/^(-{1,2}|—)$/.test(v))return 0
-    let n=v.replace(/^(?:(?:[A-Z]{2,3})?[$€£¥₹]|[A-Z]{3})\s*/,'').replace(/[\u00a0\u202f ]/g,'')
+    let n=v.replace(/^(?:(?:[A-Z]{1,3})?[$€£¥￥₹₩₽]|[A-Z]{3})\s*/,'').replace(/\s*(?:[$€£¥￥₹₩₽]|[A-Z]{3})$/,'').replace(/[\u00a0\u202f ]/g,'')
+    if(/^\d{1,3}(?:,\d\d)+,\d{3}(?:\.\d+)?$/.test(n)&&decimal==='.')n=n.replaceAll(',','')
     if(decimal===',')n=n.replace(/[.,]/g,x=>x==='.'?',':'.')
     if(!/^-?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(n)||Math.abs(Number(n.replaceAll(',','')))>1e12)fail('Check the number format at record '+line+' or switch the decimal separator.')
     return Number(n.replaceAll(',',''))
@@ -66,7 +69,7 @@ globalThis.QueryLatch = (() => {
     let skipped=0,long=0,missing=0
     for(let i=idx+1;i<rows.length;i++){
       const row=rows[i],get=k=>row[cols[k]]||'',term=get('term')
-      if(/^(total\s*[:：]|總計[:：]|总计[:：]|other search terms$)/i.test(term)||/^(total\s*[:：]|總計[:：]|总计[:：])/i.test(row[0])){skipped++;continue}
+      if(/^((?:total|totale|gesamt|totaal|suma|合計|總計|总计|합계|итого|toplam|الإجمالي)\s*[:：]|other search terms$)/i.test(term)||/^((?:total|totale|gesamt|totaal|suma|合計|總計|总计|합계|итого|toplam|الإجمالي)\s*[:：])/i.test(row[0])){skipped++;continue}
       if(row.length!==rows[idx].length||!term||term==='--'||term.length>1000)fail('Missing term or inconsistent columns at record '+(i+1)+'.')
       if(get('currency'))currencies.add(get('currency').toUpperCase())
       if(currencies.size>1)fail('Use one currency per report.')
@@ -78,12 +81,20 @@ globalThis.QueryLatch = (() => {
     if(!list.length||list.length>50000)fail('Provide 1 to 50,000 search term records.')
     return {list,skipped,long,missing,currency:[...currencies][0]||'',hasCost:cols.cost>=0,hasValue:cols.value>=0}
   }
-  function tokens(s){return s.normalize('NFC').toLowerCase().replaceAll('.','').split(/[^\p{L}\p{M}\p{N}&'+]+/u).filter(Boolean)}
+  const segmenters=new Map()
+  function tokens(s){
+    const normalized=s.normalize('NFC').toLowerCase().replaceAll('.','')
+    if(/[\u3400-\u9fff\u3040-\u30ff\u0e00-\u0e7f]/.test(normalized)&&typeof Intl.Segmenter==='function'){
+      const lang=/[\u3040-\u30ff]/.test(normalized)?'ja':/[\u0e00-\u0e7f]/.test(normalized)?'th':'zh'
+      if(!segmenters.has(lang))segmenters.set(lang,new Intl.Segmenter(lang,{granularity:'word'}))
+      return Array.from(segmenters.get(lang).segment(normalized)).filter(x=>x.isWordLike||x.segment==='&').map(x=>x.segment)
+    }
+    return normalized.split(/[^\p{L}\p{M}\p{N}&'+]+/u).filter(Boolean)}
   function rules(text){
     const unique=new Map()
     if(text.length>150000)fail('Use up to 1,000 negatives.')
     for(let line of text.split(/\r\n?|\n/)){
-      line=line.trim().replace(/[“”]/g,'"')
+      line=line.trim().replace(/[“”「」＂]/g,'"').replaceAll('［','[').replaceAll('］',']')
       if(!line)continue
       let kind='Broad',body=line
       if(line.startsWith('[')&&line.endsWith(']'))kind='Exact'

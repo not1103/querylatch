@@ -138,3 +138,17 @@ article.agency{max-width:960px}
 .proofbrand img{width:34px}
 @media(max-width:640px){article h1{font-size:2rem}.report{padding:14px}.report h1{font-size:1.65rem}.report .metric{font-size:.8rem}.report .metrics{gap:5px}.report .metric b{font-size:1.3rem}}
 @media print{article.agency>:not(.report){display:none}.report{overflow:visible}}
+.locale select{font-size:.9rem;font-weight:500;min-height:39px;max-width:145px}
+:lang(zh) h1,:lang(ja) h1{letter-spacing:-.025em;line-height:1.18}
+@media(max-width:850px){nav>a:not(.logo){display:none}nav{gap:12px}.intro>div{min-width:0}}
+@media(max-width:640px){
+.locale select{font-size:.8rem;max-width:108px;padding-left:6px;padding-right:22px;background-position:right 5px center}
+nav .outline{padding:8px;font-size:.8rem}
+nav{gap:6px}
+:lang(es) .intro h1,:lang(pt) .intro h1{font-size:clamp(1.55rem,7vw,2.4rem)}
+.field{flex-wrap:wrap;gap:4px}
+}
+@media(max-width:385px){
+.logo{font-size:1.04rem}.logo img{width:23px;height:23px}
+nav .outline{padding:7px 5px;font-size:.75rem}.locale select{max-width:93px}
+}

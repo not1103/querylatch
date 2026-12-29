@@ -1,0 +1,60 @@
+Sample data|示例資料|Ejemplo|Exemplo|サンプル
+Sample conflict review|示例結果|Resultados de ejemplo|Resultados do exemplo|サンプル結果
+Pasted table|已貼上表格|Tabla pegada|Tabela colada|貼り付けた表
+Use file|選擇檔案|Usar archivo|Usar arquivo|ファイルを使用
+Reading…|讀取中…|Leyendo…|Lendo…|読み込み中…
+Choose a non-empty CSV or TSV under 12 MB.|請揀選非空白嘅 CSV 或 TSV，上限 12 MB。|Elige un CSV o TSV con datos de hasta 12 MB.|Escolha um CSV ou TSV com dados de até 12 MB.|12 MB 以下の空でない CSV または TSV を選択してください。
+Save your CSV in UTF-8 or UTF-16 with a byte order mark.|請用 UTF-8 或有 BOM 嘅 UTF-16 格式。|Usa UTF-8 o UTF-16 con BOM.|Use UTF-8 ou UTF-16 com BOM.|UTF-8 または BOM 付き UTF-16 で保存してください。
+Choose a different file|選擇其他檔案|Elige otro archivo|Escolha outro arquivo|別のファイルを選択
+Pasted table · replace with file|已貼上表格 · 可揀選檔案取代|Tabla pegada · reemplazar|Tabela colada · substituir|貼り付け済み・ファイルで置換
+Replace current inputs with sample data?|用示例取代目前輸入？|¿Sustituir los datos por el ejemplo?|Substituir os dados pelo exemplo?|入力内容をサンプルに置き換えますか？
+Sample · Footwear search terms|示例 · 鞋店搜尋|Ejemplo · calzado|Exemplo · calçados|サンプル・靴店
+All|全部|Todas|Todas|すべて
+rows|行|filas|linhas|行
+summary rows excluded|行總計已排除|filas de resumen excluidas|linhas de resumo excluídas|集計行を除外
+long queries checked to word 16|個長搜尋只檢查首 16 個詞|búsquedas largas hasta la palabra 16|consultas longas até a palavra 16|件の長い検索は 16 語まで確認
+Matched conversions|命中轉換|Conversiones afectadas|Conversões afetadas|該当する CV
+Matched rows|命中行數|Filas coincidentes|Linhas encontradas|該当行
+Conversion value|轉換價值|Valor de conversión|Valor de conversão|CV 値
+Zero-conv. cost|零轉換費用|Coste sin conversiones|Custo sem conversões|CV ゼロの費用
+Historical matches only.|只反映過往數據。|Solo datos históricos.|Apenas dados históricos.|過去のデータのみ。
+rows have missing metrics. Blanks and dashes count as zero.|行數值缺失，空白同破折號當零。|filas incompletas. Vacíos y guiones cuentan como cero.|linhas incompletas. Campos vazios e traços contam como zero.|行で数値が不足。空欄とダッシュはゼロです。
+conversions in scope. Zero-conv. cost is spend on matched rows with zero conversions. No savings or losses are forecast.|個範圍內轉換。零轉換費用只計算命中但冇轉換嘅行，並非預測節省金額。|conversiones en el ámbito. El coste sin conversiones suma las filas coincidentes con cero conversiones. No predice ahorros ni pérdidas.|conversões no escopo. O custo sem conversões soma as linhas correspondentes sem conversões. Não prevê economia nem perdas.|件が対象の合計 CV。CV ゼロの費用は該当行のうち CV がない行の費用です。損益の予測は行いません。
+A dash means the column was absent.|破折號代表冇呢一欄。|Un guion indica una columna ausente.|Um traço indica coluna ausente.|ダッシュは該当列なし。
+Unspaced language detected. Check word boundaries manually.|請人手核對中文或日文分詞。|Comprueba la segmentación de palabras.|Confira a segmentação das palavras.|単語の区切りを手動で確認してください。
+exclusive|獨有|exclusivas|exclusivas|単独
+Disabled|已停用|Desactivada|Desativada|無効
+conv.|轉換|conv.|conv.|CV
+Broad|廣泛|Amplia|Ampla|部分一致
+Phrase|詞組|Frase|Frase|フレーズ
+Exact|完全|Exacta|Exata|完全一致
+Over 1,000 exact candidates. Narrow your scope first.|超過 1,000 個候選詞，請縮小範圍。|Más de 1.000 candidatas. Reduce el ámbito.|Mais de 1.000 opções. Reduza o escopo.|1,000 件を超えています。範囲を絞ってください。
+No eligible exact negatives here.|冇合適嘅完全比對候選詞。|No hay negativas exactas aptas.|Nenhuma negativa exata disponível.|完全一致の候補はありません。
+Draft overlaps converting searches. Check manually.|草稿命中有轉換嘅搜尋，請覆核。|El borrador afecta a conversiones. Revísalo.|O rascunho afeta conversões. Revise.|候補が CV のある検索に該当します。確認してください。
+exact negatives|完全比對否定字|negativas exactas|negativas exatas|完全一致の除外語
+distinct candidates omitted|略過候選詞|candidatas omitidas|opções omitidas|除外した候補
+matching rows|命中行|filas coincidentes|linhas encontradas|該当行
+recorded conversions|已記錄轉換|conversiones registradas|conversões registradas|記録済み CV
+historical cost|過往費用|coste histórico|custo histórico|過去の費用
+All campaigns|全部活動|Todas las campañas|Todas as campanhas|全キャンペーン
+All ad groups|全部廣告群組|Todos los grupos|Todos os grupos|全広告グループ
+Showing|顯示|Mostrando|Mostrando|表示
+of|/|de|de|/
+rows · page|行 · 頁|filas · página|linhas · página|行・ページ
+converting rows only|只限有轉換|solo con conversiones|só com conversões|CV ありのみ
+. Export the CSV for all filtered rows.|。匯出 CSV 可睇全部已篩選結果。|. Exporta el CSV para ver todas las filas.|. Exporte o CSV para ver todas as linhas.|。すべての行は CSV で確認できます。
+Enable a negative to see matches.|啟用否定字先可以睇結果。|Activa una negativa para ver resultados.|Ative uma negativa para ver resultados.|除外語を有効にしてください。
+No matches in this view. Verify the scope and your match types.|冇命中，請覆核範圍同比對方式。|Sin coincidencias. Revisa el ámbito y los tipos.|Nenhum resultado. Confira o escopo e os tipos.|該当なし。範囲と一致方式を確認してください。
+Sending request…|傳送中…|Enviando…|Enviando…|送信中…
+Request received. No payment was taken.|收到查詢，冇扣款。|Solicitud recibida. Sin cargos.|Solicitação recebida. Nada foi cobrado.|受け付けました。請求はありません。
+Could not confirm receipt. Check your email format and connection, then retry.|未能確認收到查詢。請核對電郵格式同網絡再試。|Comprueba el correo y la conexión e inténtalo de nuevo.|Confira o e-mail e a conexão e tente novamente.|メールと接続を確認し、再度お試しください。
+Link copied|已複製|Enlace copiado|Link copiado|コピーしました
+Copy this link|複製連結|Copia el enlace|Copie o link|リンクをコピー
+Choose a report or paste a table first.|請先揀選報表或貼上表格。|Elige un informe o pega una tabla.|Escolha um relatório ou cole uma tabela.|レポートまたは表を入力してください。
+Include Search term and Conversions as column headers. Use CSV or tab-separated text.|請加入「搜尋字詞」同「轉換次數」欄名，用 CSV 或 TSV 格式。|Incluye las columnas Término de búsqueda y Conversiones en CSV o TSV.|Inclua Termo de pesquisa e Conversões em CSV ou TSV.|CSV または TSV に検索語句とコンバージョンの列を含めてください。
+Enter 1 to 1,000 negative keywords, one per line.|請輸入 1 至 1,000 個否定字，每行一個。|Introduce de 1 a 1.000 negativas, una por línea.|Digite de 1 a 1.000 negativas, uma por linha.|1～1,000 件の除外語を 1 行ずつ入力してください。
+Check the number format at record|檢查數字格式，記錄|Revisa el número del registro|Confira o número no registro|数値の形式を確認してください。行
+or switch the decimal separator.|或者切換小數分隔符號。|o cambia el separador decimal.|ou altere o separador decimal.|または小数点を変更してください。
+Use one currency per report.|每份報表只可以用一種貨幣。|Usa una sola moneda por informe.|Use apenas uma moeda por relatório.|通貨を統一してください。
+Missing term or inconsistent columns at record|搜尋字詞缺失或欄數錯誤，記錄|Falta el término o hay columnas inconsistentes en la fila|Termo ausente ou colunas inconsistentes na linha|語句または列数を確認してください。行
+Check brackets, symbols or length on this negative:|請檢查括號、符號同長度：|Revisa corchetes, símbolos o longitud de la negativa:|Confira colchetes, símbolos ou tamanho da negativa:|記号や長さを確認してください：

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+
+<html lang="ja"><head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="no-referrer" name="referrer"/><meta content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<title>Google 広告の除外キーワード競合チェック | QueryLatch</title>
+<meta content="過去にコンバージョンを獲得した検索語句が除外されないか確認できます。" name="description"/>
+<meta content="Google 広告の除外キーワード競合チェック" property="og:title"/><meta content="過去にコンバージョンを獲得した検索語句が除外されないか確認できます。" property="og:description"/><meta content="https://querylatch.noblebag4.chatgpt.site/card.png" property="og:image"/>
+<link href="https://querylatch.noblebag4.chatgpt.site/ja" rel="canonical"/><link href="mark.svg" rel="icon"/><link href="style.css" rel="stylesheet"/>
+<script defer="" src="engine.js"></script><script defer="" src="ui-ja.js"></script><!--lang--><link rel="alternate" hreflang="en" href="https://querylatch.noblebag4.chatgpt.site/"><link rel="alternate" hreflang="zh-Hant" href="https://querylatch.noblebag4.chatgpt.site/zh"><link rel="alternate" hreflang="es" href="https://querylatch.noblebag4.chatgpt.site/es"><link rel="alternate" hreflang="pt-BR" href="https://querylatch.noblebag4.chatgpt.site/pt"><link rel="alternate" hreflang="ja" href="https://querylatch.noblebag4.chatgpt.site/ja"><script src="language.js" defer></script><!--endlang--></head>
+<body>
+<header><nav><a class="logo" href="index.html"><img alt="" height="34" src="mark.svg" width="34"/>QueryLatch</a><a href="guide.html">使い方</a><!--lang--><label class="locale"><select id="locale" aria-label="Language"><option value="index.html">English</option><option value="zh.html">繁體中文</option><option value="es.html">Español</option><option value="pt.html">Português</option><option value="ja.html" selected>日本語</option></select></label><!--endlang--><button class="outline" id="agency">代理店向け</button></nav></header>
+<main>
+<section class="intro"><div><div class="eyebrow">GOOGLE 広告 / 検索</div>
+<h1>除外キーワードの<br/> <em>影響を事前に確認</em></h1>
+<p>過去にコンバージョンを獲得した検索語句が除外されないか確認できます。</p></div><img alt="" height="172" src="filter.svg" width="366"/></section>
+<section class="panel" id="setup">
+<div class="bar"><h2>除外リストの確認</h2><button class="link" id="demo"><span class="play">▶</span> サンプルで試す</button></div>
+<div class="columns">
+<div><div class="field"><label for="file">検索語句レポート</label><button class="link" id="toggle">表を貼り付け</button></div>
+<input accept=".csv,.txt,.tsv" hidden="" id="file" type="file"/>
+<button id="drop"><svg fill="none" height="40" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 40 40" width="40"><path d="M23 3H9a3 3 0 00-3 3v28a3 3 0 003 3h22a3 3 0 003-3V14L23 3zM23 3v11h11M20 30V17m-5 5l5-5 5 5"></path></svg><b id="filename">CSV を選択またはドロップ</b><span>CSV または TSV・最大 12 MB</span></button>
+<textarea aria-label="表を貼り付け" autocomplete="off" hidden="" id="report" maxlength="12000001" placeholder="Search term,Conversions,Cost
+free delivery shoes,2,45.50" spellcheck="false"></textarea>
+<small>必須列 <strong>検索語句</strong> と <strong>コンバージョン</strong></small>
+</div>
+<div><div class="field"><label for="neg">追加予定の除外キーワード</label><span id="count">0 件</span></div>
+<textarea autocomplete="off" id="neg" maxlength="150000" placeholder='free
+"shoe repair"
+[used sneakers]' spellcheck="false"></textarea>
+<small>1 行に 1 件・部分一致 <strong>"フレーズ一致"</strong>   <strong>[完全一致]</strong></small></div>
+</div>
+<div id="extras"><label>小数点 <select id="decimal"><option value=".">ピリオド (1.50)</option><option value=",">カンマ (1,50)</option></select></label><button class="link" id="clear">データを消去</button></div>
+<div hidden="" id="error" role="alert"></div>
+<div class="actions"><span><svg fill="none" height="18" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="18"><rect height="11" rx="2" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 018 0v3"></path></svg>レポートはブラウザ内で処理</span><button class="primary" id="run">競合を確認</button></div>
+</section>
+<section hidden="" id="results" tabindex="-1">
+<div class="bar"><h2 id="title">チェック結果</h2><button class="outline" id="edit">入力を編集</button></div>
+<p id="source"></p><div id="printscope"></div><div id="scope"><label>キャンペーン <select id="campaign"></select></label><label>広告グループ <select id="group"></select></label></div>
+<div aria-live="polite" class="metrics" id="metrics"></div>
+<p id="note"></p>
+<div class="panel review"><div class="bar"><h3>変更をシミュレーション</h3><button class="link" id="restore">すべて有効にする</button></div>
+<p>チェックを外すと削除後の結果を確認できます。単独の数値はその有効なルールのみに該当するコンバージョンです。合計は各行を一度だけ数えます。</p>
+<div id="rules"></div><div class="end"><button class="outline" id="save">有効なリストを保存</button></div></div>
+<details class="panel review" id="narrow"><summary>完全一致のみの候補と比較</summary>
+<p>対象範囲内でコンバージョンがない検索のみを候補にします。長すぎる語句と非対応の記号は除きます。適用前に計測の遅延、検索意図、未掲載の語句を確認してください。</p>
+<div id="alternative"></div><button class="outline" id="draft">候補をダウンロード</button></details>
+<div class="panel review"><div class="bar"><h3>該当する検索</h3><button class="primary" id="export">CSV を出力</button></div>
+<div class="field"><label><input id="only" type="checkbox"/> コンバージョンありのみ</label><span id="shown"></span></div>
+<div id="printnote"></div><div class="scroll"><table><thead><tr><th>検索語句</th><th>該当ルール</th><th>CV</th><th>費用</th><th>価値</th></tr></thead><tbody id="hits"></tbody></table></div>
+<div id="pager"><button class="outline" id="prev">前へ</button><span id="page"></span><button class="outline" id="next">次へ</button></div>
+</div>
+<div class="actions"><button class="outline" id="print">概要を印刷</button><button class="link" id="reset">最初から</button></div>
+</section>
+<section class="details"><details><summary>レポートの入手方法</summary><p>Google 広告で同一アカウント・同一期間の検索語句 CSV を取得します。可能なら費用、コンバージョン値、キャンペーン、広告グループを追加し、通貨を統一します。 <a download="" href="sample.csv">サンプル CSV</a></p></details>
+<details><summary>競合とは何ですか？</summary><p>過去の検索が除外条件に該当しています。キャンペーンと単語の区切り、コンバージョンの質をご確認ください。収益予測は行いません。 <a href="guide.html">判定方法（英語）</a></p></details>
+<details><summary>Google 広告のアカウントに接続しますか？</summary><p>接続しません。レポートはブラウザ内で処理します。消去するにはタブを閉じます。任意の問い合わせフォームでは連絡先を送信します。 <a href="privacy.html">プライバシー</a></p></details></section>
+</main>
+<footer><span>QueryLatch · 独立ツール</span><a href="guide.html">ガイド</a><a href="agency.html">代理店向けサンプル</a><a href="privacy.html">プライバシー</a><button class="link" id="share">リンクをコピー</button></footer>
+<dialog id="pilot"><button aria-label="閉じる" class="outline" id="close">×</button><div class="eyebrow">代理店向けプラン</div><h2>自社のブランドで作成</h2>
+<p>英語版のオフラインツールでロゴ、CSV の列名、印刷用レポートを設定できます。</p><p><strong>予定価格 · 買い切り 499 米ドル</strong><br/>1 社、テンプレート 1 点。お問い合わせは無料です。</p>
+<p><a href="agency.html" rel="noopener" target="_blank">英語版のサンプルを見る</a></p><form id="lead"><label>仕事用メール<input autocomplete="email" id="email" maxlength="254" required="" type="email"/></label><label>管理アカウント数<select id="accounts"><option>1–5</option><option>6–20</option><option>21+</option></select></label><input autocomplete="off" hidden="" name="website" tabindex="-1"/>
+<label><input id="consent" required="" type="checkbox"/> このプランについての連絡を希望します。 <a href="privacy.html" target="_blank">プライバシー</a></label><button class="primary">詳細を問い合わせる</button></form><p id="response" role="status"></p></dialog>
+</body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="no-referrer" name="referrer"/><meta content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<title>Verificador de palavras-chave negativas do Google Ads | QueryLatch</title>
+<meta content="Veja quais pesquisas que geraram conversões poderiam ser bloqueadas." name="description"/>
+<meta content="Verificador de palavras-chave negativas do Google Ads" property="og:title"/><meta content="Veja quais pesquisas que geraram conversões poderiam ser bloqueadas." property="og:description"/><meta content="https://querylatch.noblebag4.chatgpt.site/card.png" property="og:image"/>
+<link href="https://querylatch.noblebag4.chatgpt.site/pt" rel="canonical"/><link href="mark.svg" rel="icon"/><link href="style.css" rel="stylesheet"/>
+<script defer="" src="engine.js"></script><script defer="" src="ui-pt.js"></script><!--lang--><link rel="alternate" hreflang="en" href="https://querylatch.noblebag4.chatgpt.site/"><link rel="alternate" hreflang="zh-Hant" href="https://querylatch.noblebag4.chatgpt.site/zh"><link rel="alternate" hreflang="es" href="https://querylatch.noblebag4.chatgpt.site/es"><link rel="alternate" hreflang="pt-BR" href="https://querylatch.noblebag4.chatgpt.site/pt"><link rel="alternate" hreflang="ja" href="https://querylatch.noblebag4.chatgpt.site/ja"><script src="language.js" defer></script><!--endlang--></head>
+<body>
+<header><nav><a class="logo" href="index.html"><img alt="" height="34" src="mark.svg" width="34"/>QueryLatch</a><a href="guide.html">Guia</a><!--lang--><label class="locale"><select id="locale" aria-label="Language"><option value="index.html">English</option><option value="zh.html">繁體中文</option><option value="es.html">Español</option><option value="pt.html" selected>Português</option><option value="ja.html">日本語</option></select></label><!--endlang--><button class="outline" id="agency">Agências</button></nav></header>
+<main>
+<section class="intro"><div><div class="eyebrow">GOOGLE ADS / PESQUISA</div>
+<h1>Antes de excluir,<br/> <em>confira o impacto.</em></h1>
+<p>Veja quais pesquisas que geraram conversões poderiam ser bloqueadas.</p></div><img alt="" height="172" src="filter.svg" width="366"/></section>
+<section class="panel" id="setup">
+<div class="bar"><h2>Revisar negativas</h2><button class="link" id="demo"><span class="play">▶</span> Ver exemplo</button></div>
+<div class="columns">
+<div><div class="field"><label for="file">Relatório de pesquisa</label><button class="link" id="toggle">Colar tabela</button></div>
+<input accept=".csv,.txt,.tsv" hidden="" id="file" type="file"/>
+<button id="drop"><svg fill="none" height="40" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 40 40" width="40"><path d="M23 3H9a3 3 0 00-3 3v28a3 3 0 003 3h22a3 3 0 003-3V14L23 3zM23 3v11h11M20 30V17m-5 5l5-5 5 5"></path></svg><b id="filename">Selecione ou arraste um CSV</b><span>CSV ou TSV · até 12 MB</span></button>
+<textarea aria-label="Colar tabela" autocomplete="off" hidden="" id="report" maxlength="12000001" placeholder="Search term,Conversions,Cost
+free delivery shoes,2,45.50" spellcheck="false"></textarea>
+<small>Colunas obrigatórias <strong>Termo de pesquisa</strong> e <strong>Conversões</strong></small>
+</div>
+<div><div class="field"><label for="neg">Negativas propostas</label><span id="count">0 palavras</span></div>
+<textarea autocomplete="off" id="neg" maxlength="150000" placeholder='free
+"shoe repair"
+[used sneakers]' spellcheck="false"></textarea>
+<small>Uma por linha · ampla <strong>"frase"</strong>   <strong>[exata]</strong></small></div>
+</div>
+<div id="extras"><label>Separador decimal <select id="decimal"><option value=".">Ponto (1.50)</option><option value=",">Vírgula (1,50)</option></select></label><button class="link" id="clear">Limpar dados</button></div>
+<div hidden="" id="error" role="alert"></div>
+<div class="actions"><span><svg fill="none" height="18" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="18"><rect height="11" rx="2" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 018 0v3"></path></svg>O relatório fica neste navegador</span><button class="primary" id="run">Verificar</button></div>
+</section>
+<section hidden="" id="results" tabindex="-1">
+<div class="bar"><h2 id="title">Resultados</h2><button class="outline" id="edit">Editar dados</button></div>
+<p id="source"></p><div id="printscope"></div><div id="scope"><label>Campanha <select id="campaign"></select></label><label>Grupo de anúncios <select id="group"></select></label></div>
+<div aria-live="polite" class="metrics" id="metrics"></div>
+<p id="note"></p>
+<div class="panel review"><div class="bar"><h3>Simular alterações</h3><button class="link" id="restore">Ativar todas</button></div>
+<p>Desmarque uma negativa para simular a remoção. Conversões exclusivas correspondem apenas a essa regra ativa. Cada linha conta uma vez no total.</p>
+<div id="rules"></div><div class="end"><button class="outline" id="save">Salvar lista ativa</button></div></div>
+<details class="panel review" id="narrow"><summary>Comparar rascunho de correspondência exata</summary>
+<p>Teste negativas exatas para pesquisas sem conversões. Omitimos termos com conversões no escopo, muito longos ou com símbolos incompatíveis. Confira a intenção, o atraso nas conversões e as consultas ocultas.</p>
+<div id="alternative"></div><button class="outline" id="draft">Baixar rascunho</button></details>
+<div class="panel review"><div class="bar"><h3>Pesquisas correspondentes</h3><button class="primary" id="export">Exportar CSV</button></div>
+<div class="field"><label><input id="only" type="checkbox"/> Apenas com conversões</label><span id="shown"></span></div>
+<div id="printnote"></div><div class="scroll"><table><thead><tr><th>Pesquisa</th><th>Regras</th><th>Conv.</th><th>Custo</th><th>Valor</th></tr></thead><tbody id="hits"></tbody></table></div>
+<div id="pager"><button class="outline" id="prev">Anterior</button><span id="page"></span><button class="outline" id="next">Próxima</button></div>
+</div>
+<div class="actions"><button class="outline" id="print">Imprimir resumo</button><button class="link" id="reset">Recomeçar</button></div>
+</section>
+<section class="details"><details><summary>Como baixar o relatório?</summary><p>Baixe o CSV de termos de pesquisa de uma conta e período. Inclua termos, conversões, custo, valor, campanha e grupo quando disponíveis. Use uma só moeda. <a download="" href="sample.csv">Baixar CSV de exemplo</a></p></details>
+<details><summary>O que é um conflito?</summary><p>Uma negativa corresponde a uma pesquisa anterior. Confira o escopo e a qualidade das conversões. O resultado é uma simulação sem previsão de receita. <a href="guide.html">Regras (inglês)</a></p></details>
+<details><summary>A ferramenta acessa o Google Ads?</summary><p>Não. Os dados ficam na memória do navegador. Limpe os dados ou feche a aba. O formulário opcional envia os dados de contato separadamente. <a href="privacy.html">Privacidade</a></p></details></section>
+</main>
+<footer><span>QueryLatch · Ferramenta independente</span><a href="guide.html">Guia</a><a href="agency.html">Relatório de agência</a><a href="privacy.html">Privacidade</a><button class="link" id="share">Copiar link</button></footer>
+<dialog id="pilot"><button aria-label="Fechar" class="outline" id="close">×</button><div class="eyebrow">PILOTO PARA AGÊNCIAS</div><h2>Use sua marca</h2>
+<p>A edição offline em inglês inclui logotipo, cabeçalhos personalizados e relatórios para impressão.</p><p><strong>Preço proposto · US$499 uma vez</strong><br/>Uma agência e um modelo. Consulta gratuita.</p>
+<p><a href="agency.html" rel="noopener" target="_blank">Ver exemplo em inglês</a></p><form id="lead"><label>E-mail de trabalho<input autocomplete="email" id="email" maxlength="254" required="" type="email"/></label><label>Contas gerenciadas<select id="accounts"><option>1–5</option><option>6–20</option><option>21+</option></select></label><input autocomplete="off" hidden="" name="website" tabindex="-1"/>
+<label><input id="consent" required="" type="checkbox"/> Aceito contato sobre este piloto. <a href="privacy.html" target="_blank">Privacidade</a></label><button class="primary">Solicitar detalhes</button></form><p id="response" role="status"></p></dialog>
+</body></html>

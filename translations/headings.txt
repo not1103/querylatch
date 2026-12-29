@@ -1,0 +1,7 @@
+term|término de búsqueda|términos de búsqueda|termo de pesquisa|termos de pesquisa|検索語句|検索クエリ|suchbegriff|terme de recherche|termine di ricerca|zoekterm|wyszukiwane hasło|검색어|поисковый запрос|arama terimi|مصطلح البحث
+conv|conversiones|conversões|コンバージョン|コンバージョン数|conversioni|conversies|konwersje|전환수|конверсии|dönüşümler|الإحالات الناجحة
+cost|coste|costo|custo|費用|kosten|coût|koszt|비용|расходы|maliyet|التكلفة
+value|valor de conv.|valor de conversión|valor de conversión total|valor de conversão|valor da conversão|valor conv.|コンバージョン値|conv.-wert|valeur de conv.|valore conv.|conv.waarde|wartość konw.|전환 가치|ценность конв.
+campaign|campaña|campanha|キャンペーン|kampagne|campagne|campagna|kampania|캠페인|кампания|kampanya|الحملة
+group|grupo de anuncios|grupo de anúncios|広告グループ|anzeigengruppe|groupe d'annonces|gruppo di annunci|advertentiegroep|grupa reklam|광고그룹|группа объявлений|reklam grubu|المجموعة الإعلانية
+currency|código de moneda|código da moeda|código de moeda|通貨コード|währungscode|code de la devise|codice valuta|valutacode|kod waluty|통화 코드|код валюты|para birimi kodu|رمز العملة

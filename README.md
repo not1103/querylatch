@@ -2,6 +2,8 @@
 
 [**Try the sample**](https://querylatch.noblebag4.chatgpt.site/?src=github#demo) · [Run a local audit](https://querylatch.noblebag4.chatgpt.site/?src=github) · [Download the sample CSV](dist/sample.csv)
 
+[繁體中文](https://querylatch.noblebag4.chatgpt.site/zh?src=github) · [Español](https://querylatch.noblebag4.chatgpt.site/es?src=github) · [Português](https://querylatch.noblebag4.chatgpt.site/pt?src=github) · [日本語](https://querylatch.noblebag4.chatgpt.site/ja?src=github)
+
 A broad negative for `free` also catches “running shoes free shipping”. Before you apply a list, replay a Google Search terms CSV in your browser. No sign-in or Google Ads API access required. Your report stays on your device.
 
 [![Sample conflict review, switching rules off and comparing a draft](walkthrough.gif)](https://querylatch.noblebag4.chatgpt.site/?src=github#demo)
@@ -41,6 +43,14 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```
 
 Open http://127.0.0.1:8080/. The free browser app lives in this repository. The hosted contact endpoint is separate.
+
+## International reports
+
+- Select the language before loading a report. Switching languages clears the workspace after confirmation.
+- Change the decimal separator for comma-based exports like 1.234,56. Keep the default point for 1,234.56. Do not mix currencies in a file.
+- The included [heading list](translations/headings.txt) extends the standard English and Chinese names with localized aliases. Rename an unrecognized heading in a copy of your file.
+- Chinese, Japanese and Thai use browser word segmentation when available. Review brand names and compound words manually. English sample data is shared across languages.
+- The published app requires no build. To regenerate translations after editing the English interface, use Python 3 with beautifulsoup4 installed and run `python3 translations/build.py` from the repository root.
 
 ## Boundaries
 
