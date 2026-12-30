@@ -41,12 +41,58 @@ globalThis.QueryLatch = (() => {
     const names=row.map(x=>x.toLowerCase().replace(/\s+/g,' '))
     return Object.fromEntries(Object.entries(lookup).map(([k,v])=>[k,names.findIndex(x=>v.includes(x))]))
   }
-  function number(v,line,decimal){
+  // A shared symbol alone cannot tell USD from HKD or JPY from CNY.
+  const currencyCode=new Map(Object.entries({
+    '€':'EUR','₹':'INR','₽':'RUB','US$':'USD','HK$':'HKD','R$':'BRL','CA$':'CAD','C$':'CAD',
+    'A$':'AUD','AU$':'AUD','NZ$':'NZD','S$':'SGD','SG$':'SGD','NT$':'TWD','TW$':'TWD',
+    'MX$':'MXN','CN¥':'CNY','JP¥':'JPY','RMB':'CNY'
+  }))
+  const commonSymbols=new Map([
+    ['$',new Set('USD HKD CAD AUD NZD SGD TWD MXN BRL ARS BBD BMD BND BSD BZD CLP COP CUP DOP FJD GYD JMD KYD LRD NAD NIO SBD SRD TTD UYU XCD'.split(' '))],
+    ['¥',new Set(['JPY','CNY'])],['£',new Set(['GBP','GIP','FKP','SHP','EGP','LBP','SDG','SYP'])],['₩',new Set(['KRW','KPW'])]
+  ])
+  function reportCurrency(){
+    let code='',symbol=''
+    function add(raw){
+      const mark=raw.trim().toUpperCase().replace('￥','¥')
+      if(!mark||/^(-{1,2}|—)$/.test(mark))return
+      const value=currencyCode.get(mark)||mark
+      if(commonSymbols.has(value)){
+        if(symbol&&symbol!==value)fail('Use one currency per report.')
+        symbol=value
+      }else{
+        if(!/^[A-Z]{3}$/.test(value)||code&&code!==value)fail('Use one currency per report.')
+        code=value
+      }
+      if(code&&symbol&&!commonSymbols.get(symbol).has(code))fail('Use one currency per report.')
+    }
+    return {add,label:()=>code||symbol}
+  }
+  function number(v,line,decimal,money){
     if(!v||/^(-{1,2}|—)$/.test(v))return 0
-    let n=v.replace(/^(?:(?:[A-Z]{1,3})?[$€£¥￥₹₩₽]|[A-Z]{3})\s*/,'').replace(/\s*(?:[$€£¥￥₹₩₽]|[A-Z]{3})$/,'').replace(/[\u00a0\u202f ]/g,'')
-    if(/^\d{1,3}(?:,\d\d)+,\d{3}(?:\.\d+)?$/.test(n)&&decimal==='.')n=n.replaceAll(',','')
+    const invalid=()=>fail('Check the number format at record '+line+' or switch the decimal separator.')
+    let n=v
+    if(money){
+      const marker=/^(?:[A-Z]{0,3}[$€£¥￥₹₩₽]|[A-Z]{3})|(?:[A-Z]{0,3}[$€£¥￥₹₩₽]|[A-Z]{3})$/gi
+      const negative=n.startsWith('-')
+      if(negative)n=n.slice(1).trimStart()
+      const parts=n.match(marker)
+      if(parts){
+        if(parts.length!==1)invalid()
+        money.add(parts[0])
+        n=n.replace(marker,'').trim()
+      }
+      if(negative)n='-'+n
+    }
+    if(/[\u00a0\u202f ]/.test(n)){
+      // Spaces may group thousands, but "1 2" is never twelve.
+      if(!/^-?\d{1,3}(?:[\u00a0\u202f ]\d{3})+(?:[.,]\d+)?$/.test(n))invalid()
+      if(n.includes(decimal==='.'?',':'.'))invalid()
+      n=n.replace(/[\u00a0\u202f ]/g,'')
+    }
+    if(/^-?\d{1,3}(?:,\d\d)+,\d{3}(?:\.\d+)?$/.test(n)&&decimal==='.')n=n.replaceAll(',','')
     if(decimal===',')n=n.replace(/[.,]/g,x=>x==='.'?',':'.')
-    if(!/^-?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(n)||Math.abs(Number(n.replaceAll(',','')))>1e12)fail('Check the number format at record '+line+' or switch the decimal separator.')
+    if(!/^-?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(n)||Math.abs(Number(n.replaceAll(',','')))>1e12)invalid()
     return Number(n.replaceAll(',',''))
   }
   function parse(text,decimal='.'){
@@ -69,26 +115,21 @@ globalThis.QueryLatch = (() => {
     if(Object.values(lookup).some(aliases=>names.filter(n=>aliases.includes(n)).length>1)){
       fail('Duplicate report columns. Keep one column for each metric and dimension.')
     }
-    const list=[], currencies=new Set()
+    const list=[], money=reportCurrency()
     let skipped=0,long=0,missing=0
     for(let i=idx+1;i<rows.length;i++){
       const row=rows[i],get=k=>row[cols[k]]||'',term=get('term')
       if(/^((?:total|totale|gesamt|totaal|suma|合計|總計|总计|합계|итого|toplam|الإجمالي)\s*[:：]|other search terms$)/i.test(term)||/^((?:total|totale|gesamt|totaal|suma|合計|總計|总计|합계|итого|toplam|الإجمالي)\s*[:：])/i.test(row[0])){skipped++;continue}
       if(row.length!==rows[idx].length||!term||term==='--'||term.length>1000)fail('Missing term or inconsistent columns at record '+(i+1)+'.')
       if(/^(-{0,2}|—)$/.test(get('conv')))fail('Missing conversions at record '+(i+1)+'. Enter zero only if confirmed.')
-      if(get('currency'))currencies.add(get('currency').toUpperCase())
-      for(const metric of ['cost','value']){
-        const code=get(metric).match(/^([A-Z]{3})(?=\s*[-0-9])|([A-Z]{3})$/)
-        if(code)currencies.add(code[1]||code[2])
-      }
-      if(currencies.size>1)fail('Use one currency per report.')
+      money.add(get('currency'))
       if(['cost','value'].some(k=>cols[k]>=0&&/^(-{0,2}|—)$/.test(get(k))))missing++
       const words=tokens(term)
       if(words.length>16)long++
-      list.push({term,words,campaign:get('campaign'),group:get('group'),conv:number(get('conv'),i+1,decimal),cost:number(get('cost'),i+1,decimal),value:number(get('value'),i+1,decimal)})
+      list.push({term,words,campaign:get('campaign'),group:get('group'),conv:number(get('conv'),i+1,decimal),cost:number(get('cost'),i+1,decimal,money),value:number(get('value'),i+1,decimal,money)})
     }
     if(!list.length||list.length>50000)fail('Provide 1 to 50,000 search term records.')
-    return {list,skipped,long,missing,currency:[...currencies][0]||'',hasCost:cols.cost>=0,hasValue:cols.value>=0}
+    return {list,skipped,long,missing,currency:money.label(),hasCost:cols.cost>=0,hasValue:cols.value>=0}
   }
   const segmenters=new Map()
   function tokens(s){

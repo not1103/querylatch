@@ -117,3 +117,26 @@ test('localized reports, rule sets and downloadable CSV files agree',()=>{
   eq.deepEqual([draft.length,narrow.hits.length,narrow.conv,narrow.zeroCost],[3,3,0,198.5])
  }
 })
+test('mixed currencies cannot be silently added across rows, columns or markers',()=>{
+  const csv=(a,b,c='')=>'Search term;Conversions;Cost;Conv. value;Currency code\na;1;'+a+';'+b+';'+c
+  for(const pair of [['€12','US$90'],['HK$5','EUR 9'],['HK$5','US$90'],['£3','$9'],['₹4','CAD 9'],['€3','9','USD'],['HK$3','9','USD'],['¥900','€12'],['R$10','10','HKD'],['$12','USD 3','CAD'],['$3','4','EUR']]){
+    eq.throws(()=>Q.parse(csv(...pair)),/one currency/,JSON.stringify(pair))
+  }
+  eq.throws(()=>Q.parse('Search term,Conversions,Cost\na,1,HK$99\nb,1,US$12'),/one currency/)
+  eq.throws(()=>Q.parse('Search term,Conversions,Cost\na,1,190 €\nb,1,30 £'),/one currency/)
+})
+test('unambiguous currencies use a code, shared glyphs stay ambiguous without a code',()=>{
+  const csv=(a,b,c='')=>'Search term;Conversions;Cost;Conv. value;Currency code\na;1;'+a+';'+b+';'+c
+  for(const [a,b,c,label] of [['HK$90','HKD 12','hkd','HKD'],['€30','42 EUR','','EUR'],['R$20','12','','BRL'],['US$30','90 USD','','USD'],['$12','96','CAD','CAD'],['¥15','￥90','JPY','JPY'],['￥15','¥70','CNY','CNY'],['$12','$36','','$'],['¥10','¥10','','¥'],['£12','£13','GBP','GBP'],['12','42','','']]){
+    eq.equal(Q.parse(csv(a,b,c)).currency,label)
+  }
+})
+test('bad digit groupings and currency-marked conversion counts fail before review',()=>{
+  for(const cell of ['1 2','4 95','2 4 3','€8','USD 7','2 USD']){
+    eq.throws(()=>Q.parse('Search term;Conversions;Cost\na;'+cell+';20'),/number format/,cell)
+  }
+  for(const cell of ['1 2','1 23','1,00,45','USD 1 EUR','US$ 5 €']){
+    eq.throws(()=>Q.parse('Search term;Conversions;Cost\na;1;'+cell),/number format|one currency/,cell)
+  }
+  eq.equal(Q.parse('Search term;Conversions;Cost\na;1 200;1 234 567,12 €',',').list[0].cost,1234567.12)
+})

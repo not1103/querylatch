@@ -56,6 +56,8 @@ Open http://127.0.0.1:8080/. The free browser app lives in this repository. The 
 
 ## International reports
 
+Use one currency per file and include the currency code, particularly for ambiguous symbols. A dollar sign alone does not distinguish USD from HKD. If an older version accepted mixed currency symbols, split the report by currency and run the check again.
+
 - Select the language before loading a report. Switching languages clears the workspace after confirmation.
 - Choose the comma for 1.234,56 or the point for 1,234.56. Spanish and Portuguese default to a comma. Do not mix currencies in a file. A blank conversion count stops the audit. Enter 0 only for a confirmed zero. Keep one column per metric.
 - The included [heading list](translations/headings.txt) extends the standard English and Chinese names with localized aliases. Rename an unrecognized heading in a copy of your file.
