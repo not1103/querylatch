@@ -1,5 +1,9 @@
 # QueryLatch · Google Ads negative keyword checker
 
+[![NoLogin directory badge](https://nologin.tools/badges/flat.svg)](https://nologin.tools/badge) **Badge application only. QueryLatch has not yet been certified.**
+
+[Run the free browser edition](https://not1103.github.io/querylatch/?src=github) · [View the free source](dist/) · [Compare editions](https://querylatch.noblebag4.chatgpt.site/plans?src=github)
+
 Would excluding `free` also block a customer looking for `running shoes free shipping`? Try a single negative or replay an entire list against a Google Ads Search terms report. Your data stays in your browser. No sign-in or Google Ads account access required.
 
 **No CSV handy?** [Compare broad, phrase and exact](https://querylatch.noblebag4.chatgpt.site/negative-keyword-tester?src=github) on four sample searches. Replace them with up to 50 of your own, then download the comparison as a CSV.
@@ -36,7 +40,7 @@ The revised sample matches three historical rows costing USD 198.50 and zero con
 
 ## Would you block “small jobs”?
 
-A plumber wants repair enquiries and wants to exclude job applications. [Test `jobs` against three searches](https://querylatch.noblebag4.chatgpt.site/negative-keyword-tester?example=jobs), then switch to `job`. Both broad and phrase negatives give the same result for each of these single words.
+A plumber wants repair enquiries and wants to exclude job applications. [Test `jobs` against three searches](https://querylatch.noblebag4.chatgpt.site/negative-keyword-tester?src=github&example=jobs), then switch to `job`. Both broad and phrase negatives give the same result for each of these single words.
 
 | Fictional search | `jobs` | `job` | `[jobs]` |
 | --- | --- | --- | --- |
