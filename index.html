@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data: https://nologin.tools/badges/flat.svg; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Free Google Ads Negative Keyword Conflict Checker | QueryLatch</title>
+<meta name="description" content="Check broad, phrase and exact negatives against a Google Ads search terms CSV. Find converting searches at risk, compare edits and export a review locally.">
+<meta property="og:title" content="Could your negative keywords block paying customers?"><meta property="og:description" content="Replay a search terms report before changing Google Ads. Free, local and account-free."><meta property="og:image" content="https://querylatch.noblebag4.chatgpt.site/card.png">
+<link rel="canonical" href="https://querylatch.noblebag4.chatgpt.site/"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script src="engine.js" defer></script><script src="ui.js" defer></script><!--lang--><link rel="alternate" hreflang="en" href="https://querylatch.noblebag4.chatgpt.site/"><link rel="alternate" hreflang="zh-Hant" href="https://querylatch.noblebag4.chatgpt.site/zh"><link rel="alternate" hreflang="es" href="https://querylatch.noblebag4.chatgpt.site/es"><link rel="alternate" hreflang="pt-BR" href="https://querylatch.noblebag4.chatgpt.site/pt"><link rel="alternate" hreflang="ja" href="https://querylatch.noblebag4.chatgpt.site/ja"><script src="language.js" defer></script><!--endlang--></head>
+<body>
+<header><nav><a class="logo" href="index.html"><img src="mark.svg" alt="" width="34" height="34">QueryLatch</a><a href="guide.html">How it works</a><!--lang--><label class="locale"><select id="locale" aria-label="Language"><option value="index.html" selected>English</option><option value="zh.html">繁體中文</option><option value="es.html">Español</option><option value="pt.html">Português</option><option value="ja.html">日本語</option></select></label><!--endlang--><button class="outline" id="agency">Agency pilot</button></nav></header>
+<main>
+<section class="intro"><div><div class="eyebrow">GOOGLE ADS &nbsp;/&nbsp; SEARCH</div>
+<h1>Catch negative keyword<br> <em>conflicts before launch.</em></h1>
+<p>See which past conversions your proposed negatives could block.</p></div><img src="filter.svg" alt="" width="366" height="172"></section>
+<section id="setup" class="panel">
+<div class="bar"><h2>Check a negative list</h2><button id="demo" class="link"><span class="play">▶</span> Try sample data</button></div>
+<div class="columns">
+<div><div class="field"><label for="file">Search terms report</label><button class="link" id="toggle">Paste table</button></div>
+<input type="file" id="file" accept=".csv,.txt,.tsv" hidden>
+<button id="drop"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M23 3H9a3 3 0 00-3 3v28a3 3 0 003 3h22a3 3 0 003-3V14L23 3zM23 3v11h11M20 30V17m-5 5l5-5 5 5"/></svg><b id="filename">Choose a CSV or drop it here</b><span>CSV or TSV · 12 MB max</span></button>
+<textarea autocomplete="off" maxlength="12000001" id="report" aria-label="Paste search terms table" hidden spellcheck="false" placeholder="Search term,Conversions,Cost&#10;free delivery shoes,2,45.50"></textarea>
+<small>Required columns &nbsp; <strong>Search term</strong> and <strong>Conversions</strong></small>
+</div>
+<div><div class="field"><label for="neg">Proposed negatives</label><span id="count">0 keywords</span></div>
+<textarea autocomplete="off" id="neg" placeholder="free&#10;&quot;shoe repair&quot;&#10;[used sneakers]" spellcheck="false" maxlength="150000"></textarea>
+<small>One per line &nbsp;·&nbsp; broad &nbsp; <strong>"phrase"</strong> &nbsp; <strong>[exact]</strong></small></div>
+</div>
+<div id="extras"><label>Decimal separator <select id="decimal"><option value=".">Point (1.50)</option><option value=",">Comma (1,50)</option></select></label><button id="clear" class="link">Clear data</button></div>
+<div id="error" role="alert" hidden></div>
+<div class="actions"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Reports stay in this browser</span><button id="run" class="primary">Check conflicts</button></div>
+</section>
+<section id="results" hidden tabindex="-1">
+<div class="bar"><h2 id="title">Conflict review</h2><button id="edit" class="outline">Edit inputs</button></div>
+<p id="source"></p><div id="printscope"></div><div id="scope"><label>Campaign <select id="campaign"></select></label><label>Ad group <select id="group"></select></label></div>
+<div class="metrics" id="metrics" aria-live="polite"></div>
+<p id="note"></p>
+<div class="panel review"><div class="bar"><h3>Test changes</h3><button class="link" id="restore">Enable all</button></div>
+<p>Uncheck a negative to simulate removing it. Each rule shows its own matches. Exclusive conversions match only that enabled rule. Totals count each row once.</p>
+<div id="rules"></div><div class="end"><button class="outline" id="save">Save enabled list</button></div></div>
+<details id="narrow" class="panel review"><summary>Compare an exact-only draft</summary>
+<p>Preview exact negatives for matched zero-conversion searches. We omit terms with conversions anywhere in scope, long queries and unsupported symbols. Check conversion lag, intent and unreported queries before applying anything.</p>
+<div id="alternative"></div><button id="draft" class="outline">Download draft for review</button></details>
+<div class="panel review"><div class="bar"><h3>Matching searches</h3><button class="primary" id="export">Export CSV</button></div>
+<div class="field"><label><input type="checkbox" id="only"> With conversions only</label><span id="shown"></span></div>
+<div id="printnote"></div><div class="scroll"><table><thead><tr><th>Search term</th><th>Matched by</th><th>Conv.</th><th>Cost</th><th>Value</th></tr></thead><tbody id="hits"></tbody></table></div>
+<div id="pager"><button class="outline" id="prev">Previous</button><span id="page"></span><button class="outline" id="next">Next</button></div>
+</div>
+<div class="actions"><button class="outline" id="print">Print summary</button><button class="link" id="reset">Start over</button></div>
+</section>
+<section class="details"><details><summary>How do I get my report?</summary><p>Download a Search terms report from Google Ads for one Search account and date range. Include Search term, Conversions, Cost, Conv. value, Campaign and Ad group where available. Keep a single currency. <a href="sample.csv" download>Download sample CSV</a></p></details>
+<details><summary>What does a conflict mean?</summary><p>A proposed negative matches the text of a past search. Check the campaign, conversion quality and date range before making changes. This simulator cannot predict missed revenue or reproduce every Google Ads matching decision. <a href="guide.html">Read the matching rules</a></p></details>
+<details><summary>Does QueryLatch access my Google Ads account?</summary><p>No. Your report and negatives are processed in memory on your device. Close the tab or clear data to discard them. No ad settings change. The optional agency form sends your contact details separately. <a href="privacy.html">Privacy</a></p></details></section>
+</main>
+<footer><span>QueryLatch · Independent tool</span><a href="guide.html">Guide</a><a href="agency.html">Agency sample</a><a href="privacy.html">Privacy</a><button class="link" id="share">Copy tool link</button><div class="ql-directory"><span>NoLogin badge application · Not yet certified</span><a href="https://nologin.tools/badge" rel="noopener noreferrer" target="_blank"><img alt="NoLogin Tools" src="https://nologin.tools/badges/flat.svg" height="20" width="118" referrerpolicy="no-referrer"></a></div></footer>
+<dialog id="pilot"><button id="close" aria-label="Close" class="outline">×</button><div class="eyebrow">AGENCY PILOT</div><h2>Make the review yours</h2>
+<p>Review multiple lists by campaign and ad group. Customize CSV headers, add your logo and print client reports offline.</p><p><strong>Proposed fee · US$499 one time</strong><br>One agency, one template. Request details before committing. No payment today.</p>
+<p><a href="agency.html" target="_blank" rel="noopener">Preview the sample client report</a></p><form id="lead"><label>Work email<input type="email" maxlength="254" id="email" autocomplete="email" required></label><label>Accounts managed<select id="accounts"><option>1–5</option><option>6–20</option><option>21+</option></select></label><input name="website" tabindex="-1" autocomplete="off" hidden>
+<label><input type="checkbox" required id="consent"> Contact me about this pilot. <a href="privacy.html" target="_blank">Privacy</a></label><button class="primary">Request pilot details</button></form><p role="status" id="response"></p></dialog>
+</body></html>

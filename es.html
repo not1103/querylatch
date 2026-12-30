@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="no-referrer" name="referrer"/><meta content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data: https://nologin.tools/badges/flat.svg; object-src 'none'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<title>Detector de conflictos de palabras clave negativas de Google Ads | QueryLatch</title>
+<meta content="Descubre qué búsquedas con conversiones podrían quedar excluidas." name="description"/>
+<meta content="Detector de conflictos de palabras clave negativas de Google Ads" property="og:title"/><meta content="Descubre qué búsquedas con conversiones podrían quedar excluidas." property="og:description"/><meta content="https://querylatch.noblebag4.chatgpt.site/card.png" property="og:image"/>
+<link href="https://querylatch.noblebag4.chatgpt.site/es" rel="canonical"/><link href="mark.svg" rel="icon"/><link href="style.css" rel="stylesheet"/>
+<script defer="" src="engine.js"></script><script defer="" src="ui-es.js"></script><!--lang--><link rel="alternate" hreflang="en" href="https://querylatch.noblebag4.chatgpt.site/"><link rel="alternate" hreflang="zh-Hant" href="https://querylatch.noblebag4.chatgpt.site/zh"><link rel="alternate" hreflang="es" href="https://querylatch.noblebag4.chatgpt.site/es"><link rel="alternate" hreflang="pt-BR" href="https://querylatch.noblebag4.chatgpt.site/pt"><link rel="alternate" hreflang="ja" href="https://querylatch.noblebag4.chatgpt.site/ja"><script src="language.js" defer></script><!--endlang--></head>
+<body>
+<header><nav><a class="logo" href="es.html"><img alt="" height="34" src="mark.svg" width="34"/>QueryLatch</a><a href="guide-es.html">Guía</a><!--lang--><label class="locale"><select id="locale" aria-label="Language"><option value="index.html">English</option><option value="zh.html">繁體中文</option><option value="es.html" selected>Español</option><option value="pt.html">Português</option><option value="ja.html">日本語</option></select></label><!--endlang--><button class="outline" id="agency">Agencias</button></nav></header>
+<main>
+<section class="intro"><div><div class="eyebrow">GOOGLE ADS / BÚSQUEDA</div>
+<h1>Antes de excluir,<br/> <em>comprueba el impacto.</em></h1>
+<p>Descubre qué búsquedas con conversiones podrían quedar excluidas.</p></div><img alt="" height="172" src="filter.svg" width="366"/></section>
+<section class="panel" id="setup">
+<div class="bar"><h2>Revisar negativas</h2><button class="link" id="demo"><span class="play">▶</span> Probar ejemplo</button></div>
+<div class="columns">
+<div><div class="field"><label for="file">Informe de búsquedas</label><button class="link" id="toggle">Pegar tabla</button></div>
+<input accept=".csv,.txt,.tsv" hidden="" id="file" type="file"/>
+<button id="drop"><svg fill="none" height="40" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 40 40" width="40"><path d="M23 3H9a3 3 0 00-3 3v28a3 3 0 003 3h22a3 3 0 003-3V14L23 3zM23 3v11h11M20 30V17m-5 5l5-5 5 5"></path></svg><b id="filename">Elige o arrastra un CSV</b><span>CSV o TSV · máx. 12 MB</span></button>
+<textarea aria-label="Pegar tabla" autocomplete="off" hidden="" id="report" maxlength="12000001" placeholder="Término de búsqueda;Conversiones;Coste
+zapatillas con envío gratis;8;146,50" spellcheck="false"></textarea>
+<small>Columnas obligatorias <strong>Término de búsqueda</strong> y <strong>Conversiones</strong></small>
+</div>
+<div><div class="field"><label for="neg">Negativas propuestas</label><span id="count">0 palabras</span></div>
+<textarea autocomplete="off" id="neg" maxlength="150000" placeholder='gratis
+"reparación de calzado"
+[zapatillas usadas]
+envío gratis' spellcheck="false"></textarea>
+<small>Una por línea · amplia <strong>"frase"</strong>   <strong>[exacta]</strong></small></div>
+</div>
+<div id="extras"><label>Separador decimal <select id="decimal"><option value=".">Punto (1.50)</option><option selected="" value=",">Coma (1,50)</option></select></label><button class="link" id="clear">Borrar datos</button></div>
+<div hidden="" id="error" role="alert"></div>
+<div class="actions"><span><svg fill="none" height="18" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="18"><rect height="11" rx="2" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 018 0v3"></path></svg>Tu informe se procesa en este navegador</span><button class="primary" id="run">Comprobar</button></div>
+</section>
+<section hidden="" id="results" tabindex="-1">
+<div class="bar"><h2 id="title">Resultados</h2><button class="outline" id="edit">Editar datos</button></div>
+<p id="source"></p><div id="printscope"></div><div id="scope"><label>Campaña <select id="campaign"></select></label><label>Grupo de anuncios <select id="group"></select></label></div>
+<div aria-live="polite" class="metrics" id="metrics"></div>
+<p id="note"></p>
+<div class="panel review"><div class="bar"><h3>Simular cambios</h3><button class="link" id="restore">Activar todas</button></div>
+<p>Desmarca una negativa para simular su retirada. Las conversiones exclusivas solo coinciden con esa regla activa. Los totales cuentan cada fila una vez.</p>
+<div id="rules"></div><div class="end"><button class="outline" id="save">Guardar lista activa</button></div></div>
+<details class="panel review" id="narrow"><summary>Comparar borrador de concordancia exacta</summary>
+<p>Prueba negativas exactas de búsquedas sin conversiones. Se omiten términos con conversiones en el ámbito elegido, demasiado largos o con símbolos no admitidos. Revisa la intención, el retraso de conversión y las búsquedas omitidas.</p>
+<div id="alternative"></div><button class="outline" id="draft">Descargar borrador</button></details>
+<div class="panel review"><div class="bar"><h3>Búsquedas coincidentes</h3><button class="primary" id="export">Exportar CSV</button></div>
+<div class="field"><label><input id="only" type="checkbox"/> Solo con conversiones</label><span id="shown"></span></div>
+<div id="printnote"></div><div class="scroll"><table><thead><tr><th>Búsqueda</th><th>Reglas</th><th>Conv.</th><th>Coste</th><th>Valor</th></tr></thead><tbody id="hits"></tbody></table></div>
+<div id="pager"><button class="outline" id="prev">Anterior</button><span id="page"></span><button class="outline" id="next">Siguiente</button></div>
+</div>
+<div class="actions"><button class="outline" id="print">Imprimir resumen</button><button class="link" id="reset">Reiniciar</button></div>
+</section>
+<section class="details"><details><summary>¿Cómo obtengo el informe?</summary><p>Descarga un CSV de términos de búsqueda de una cuenta y un periodo. Incluye términos, conversiones, coste, valor, campaña y grupo si están disponibles. Usa una moneda. <a download="" href="sample-es.csv">Descargar CSV de ejemplo</a></p></details>
+<details><summary>¿Qué significa un conflicto?</summary><p>Una negativa coincide con una búsqueda pasada. Revisa la campaña y la calidad de las conversiones. Es una simulación, sin previsión de ingresos. <a href="guide-es.html">Reglas de concordancia</a></p></details>
+<details><summary>¿Se conecta a Google Ads?</summary><p>No. El informe y las negativas se procesan localmente. Cierra la pestaña o borra los datos. Solo el formulario opcional envía datos de contacto. <a href="guide-es.html#privacy">Privacidad</a></p></details></section>
+</main>
+<footer><span>QueryLatch · Herramienta independiente</span><a href="guide-es.html">Guía</a><a href="agency.html">Informe de agencia</a><a href="guide-es.html#privacy">Privacidad</a><button class="link" id="share">Copiar enlace</button><div class="ql-directory"><span>Solicitud de NoLogin · Sin certificar</span><a href="https://nologin.tools/badge" rel="noopener noreferrer" target="_blank"><img alt="NoLogin Tools" src="https://nologin.tools/badges/flat.svg" height="20" width="118" referrerpolicy="no-referrer"></a></div></footer>
+<dialog id="pilot"><button aria-label="Cerrar" class="outline" id="close">×</button><div class="eyebrow">PILOTO PARA AGENCIAS</div><h2>Añade tu marca</h2>
+<p>La edición en inglés permite revisar varias listas por campaña y grupo de anuncios, personalizar columnas e imprimir informes con tu marca.</p><p><strong>Precio propuesto · pago único de US$499</strong><br/>Una agencia y una plantilla. Consultar es gratis.</p>
+<p><a href="agency.html" rel="noopener" target="_blank">Ver ejemplo en inglés</a></p><form id="lead"><label>Correo de trabajo<input autocomplete="email" id="email" maxlength="254" required="" type="email"/></label><label>Cuentas gestionadas<select id="accounts"><option>1–5</option><option>6–20</option><option>21+</option></select></label><input autocomplete="off" hidden="" name="website" tabindex="-1"/>
+<label><input id="consent" required="" type="checkbox"/> Acepto recibir información sobre este piloto. <a href="guide-es.html#privacy" target="_blank">Privacidad</a></label><button class="primary">Solicitar detalles</button></form><p id="response" role="status"></p></dialog>
+</body></html>

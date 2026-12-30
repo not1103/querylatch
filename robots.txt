@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://querylatch.noblebag4.chatgpt.site/sitemap.xml
