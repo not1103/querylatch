@@ -39,6 +39,24 @@ The revised sample matches three historical rows costing USD 198.50 and zero con
 3. Select the campaign and ad group where the list will apply. Check individual matches, disable rules, and export the active list and review CSV separately.
 4. Review any changes in Google Ads yourself. This tool cannot modify an account.
 
+### Paste two columns from a spreadsheet
+
+Copy **Keyword** and **Type** together with their English headers. Use the **Proposed negatives** box. To try it, open the sample, choose **Edit inputs** and paste this list.
+
+```csv
+Keyword,Type
+free,Negative broad
+shoe repair,Negative phrase
+used sneakers,Negative exact
+free shipping,Negative broad
+```
+
+The sample should show 18 matched conversions. Uncheck `free` to see 14. Download the example in your chosen language under **Two-column list?** next to the input.
+
+- Tabs, commas and semicolons work. **Match type** is also accepted as the type header. Keep the keyword text plain and use the three explicit negative types shown above.
+- Keep one target per list. Separate campaigns and ad groups before pasting. Extra columns, missing headers, positive match types and rows without a type stop the review.
+- If you previously pasted spreadsheet columns into a version before 1.4.0, run the review again. An earlier version could include the match type in the words it searched for and miss a conflict.
+
 ## Run offline
 
 Download the release ZIP, unzip it and open **index.html**. From a checkout, open **dist/index.html**. No package install, remote fonts or build step. The optional agency enquiry opens the hosted site. No report data travels with it.

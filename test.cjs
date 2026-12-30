@@ -108,7 +108,7 @@ test('localized reports, rule sets and downloadable CSV files agree',()=>{
   const js=fs.readFileSync(__dirname+'/dist/ui-'+lang+'.js','utf8')
   const sample=JSON.parse(js.split('\n')[0].slice('const sample='.length))
   eq.equal(sample,fs.readFileSync(__dirname+'/dist/sample-'+lang+'.csv','utf8').replace(/^\uFEFF/,''))
-  const rs=Q.rules(JSON.parse(js.split('\n').find(s=>s.includes("  $('neg').value=")).split('value=')[1]))
+  const rs=Q.rules(JSON.parse(js.split('\n').find(s=>s.startsWith('const exampleNegatives=')).slice('const exampleNegatives='.length)))
   const rows=Q.parse(sample,['es','pt'].includes(lang)?',':'.').list,idx=Q.index(rows,rs)
   const original=Q.audit(idx,rs),changed=Q.audit(idx,rs,new Set([0]))
   eq.deepEqual([original.total,original.conv,original.stats[0].conv,original.stats[0].unique,changed.conv],[45,18,15,4,14],lang)
@@ -139,4 +139,28 @@ test('bad digit groupings and currency-marked conversion counts fail before revi
     eq.throws(()=>Q.parse('Search term;Conversions;Cost\na;1;'+cell),/number format|one currency/,cell)
   }
   eq.equal(Q.parse('Search term;Conversions;Cost\na;1 200;1 234 567,12 €',',').list[0].cost,1234567.12)
+})
+test('an Editor two-column paste matches the same conversions as explicit negatives',()=>{
+ const report=Q.parse('Search term,Conversions\nrunning shoes free shipping,8\nshipping free,2\nfree,3\nfree shipping,4')
+ for(const sep of ['\t',',',';']){
+  const raw='\uFEFFKeyword'+sep+'Type\r\nfree'+sep+'Negative broad'
+  const rs=Q.rules(raw)
+  eq.deepEqual(rs,Q.rules('free'))
+  eq.equal(Q.audit(Q.index(report.list.slice(0,1),rs),rs).conv,8)
+  for(const [type,plain,total] of [['negative broad','free shipping',14],['Negative Phrase','"free shipping"',12],['NEGATIVE EXACT','[free shipping]',4]]){
+   const rules=Q.rules('"Match type"'+sep+'"Keyword"\n"'+type+'"'+sep+'"free shipping"')
+   eq.deepEqual(rules,Q.rules(plain))
+   eq.equal(Q.audit(Q.index(report.list,rules),rules).conv,total)
+  }
+ }
+})
+test('negative template round trip, punctuation and international text',()=>{
+ const t=Q.csv([['Keyword','Type'],['café','Negative broad'],['café','Negative broad'],['免費 送貨','Negative phrase'],['ランニング','Negative exact']])
+ eq.deepEqual(Q.rules(t),Q.rules('café\n"免費 送貨"\n[ランニング]'))
+ eq.deepEqual(Q.rules('Keyword,Type\nfree,Negative broad\n\n'),Q.rules('free'))
+ eq.equal(Q.rules('Keyword,Type\n'+Array.from({length:1000},(_,i)=>'item '+i+',negative broad').join('\n')).length,1000)
+ eq.throws(()=>Q.rules('Keyword,Type\n'+'free,Negative broad\n'.repeat(1001)))
+})
+test('never flatten another scope, positive type or corrupt table into a negative',()=>{
+ for(const raw of ['free\tNegative broad','free\t','\tfree','Keyword\tType','Keyword\tType\nfree\tBroad','Keyword,Match type\nfree,Exact','Keyword\tType\tCampaign\nfree\tNegative broad\tFootwear','Keyword\tType\nfree\tNegative exact\tFootwear','Keyword,Type\nfree,Negative broad\nshoes,Positive exact','Keyword,Type\nfree,Negative exact\nfree\tNegative phrase','Keyword,Type\nfree,Negative broad,','Keyword,Type\nfree,','Keyword,Type\n,Negative exact','Keyword,Type\n[free],Negative broad','Keyword,Type\n"""free""",Negative broad','Keyword,Type\n"free"today,Negative phrase','Keyword,Type\n"free\nshipping",Negative phrase','Keyword,Type\nfree\tshipping,Negative broad','Keyword,Type\n－free,Negative broad','Keyword,Type\nfree;shipping,Negative broad','Keyword,Type\nfree,negative broad\nfree shipping','Keyword;Type\nfree;Negative phrase\n;','Keyword,Keyword\nfree,Negative broad','Campaign,Type\nfree,Negative broad','[foo\tbar]'])eq.throws(()=>Q.rules(raw),undefined,JSON.stringify(raw))
 })

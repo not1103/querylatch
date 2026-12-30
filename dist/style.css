@@ -49,6 +49,9 @@ textarea::placeholder{color:#728099}
 #drop b{font-size:1rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #drop span{font-weight:400;color:var(--muted)}
 small{display:block;margin-top:10px;line-height:1.55}
+#list-help{margin-left:3px}
+#list-format{display:block;margin-top:6px;padding:10px 12px;background:var(--soft);border-radius:8px}
+#list-template{display:block;margin-top:7px;text-align:left}
 #extras{margin:16px 0}
 #extras select,#scope select{margin-left:5px}
 #extras label{font-weight:400}

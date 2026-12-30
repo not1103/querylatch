@@ -140,10 +140,51 @@ globalThis.QueryLatch = (() => {
       return Array.from(segmenters.get(lang).segment(normalized)).filter(x=>x.isWordLike||x.segment==='&').map(x=>x.segment)
     }
     return normalized.split(/[^\p{L}\p{M}\p{N}&'+]+/u).filter(Boolean)}
+  // A tab normally comes from a spreadsheet. Never tokenize extra columns
+  // (especially a campaign, list or match type) as words in the exclusion.
+  const formats=new Map([['negative broad',['','']],['negative phrase',['"','"']],['negative exact',['[',']']]])
+  function pair(line,sep){
+    // Keywords cannot contain the delimiters or literal quotation marks.
+    // Accept quoted, single-line spreadsheet cells. Reject mixed formats.
+    const fields=line.split(sep)
+    if(fields.length!==2)return null
+    for(let i=0;i<2;i++){
+      let v=fields[i]
+      if(/[\t;,\u0000-\u001f]/.test(v))return null
+      v=v.trim()
+      if(v.startsWith('"')&&v.endsWith('"')&&v.length>1)v=v.slice(1,-1).trim()
+      if(!v||v.includes('"'))return null
+      fields[i]=v
+    }
+    return fields
+  }
+  function negativeHeader(line){
+    const sep=line?.match(/[\t,;]/)?.[0]
+    if(!sep)return null
+    const names=pair(line,sep)?.map(v=>v.toLowerCase().replace(/ +/g,' '))
+    const k=names?.indexOf('keyword')??-1
+    return k>=0&&['type','match type'].includes(names[1-k])?{sep,k}:null
+  }
+  function negativeLines(text){
+    const lines=text.split(/\r\n?|\n/)
+    if(!/[\t,;]/.test(text))return lines
+    const rows=lines.map((s,i)=>[s,i+1]).filter(([s])=>s.trim()||s.includes('\t'))
+    const head=negativeHeader(rows[0]?.[0])
+    if(!head||rows.length<2)fail('Paste one negative per line or only Keyword and Type with headers. Do not combine targets.')
+    if(rows.length>1001)fail('Use up to 1,000 negatives.')
+    const {sep,k}=head
+    return rows.slice(1).map(([line,number])=>{
+      const pairValues=pair(line,sep)
+      const word=pairValues?.[k],marks=formats.get(pairValues?.[1-k]?.toLowerCase().replace(/ +/g,' '))
+      if(!word||!marks||/^[-－]/.test(word)||/[“”「」＂［］\[\]]/.test(word))
+        fail('Use plain keyword text and Negative broad, Negative phrase or Negative exact. Check table row '+number+'.')
+      return marks[0]+word+marks[1]
+    })
+  }
   function rules(text){
     const unique=new Map()
     if(text.length>150000)fail('Use up to 1,000 negatives.')
-    for(let line of text.split(/\r\n?|\n/)){
+    for(let line of negativeLines(text)){
       line=line.trim().replace(/[“”「」＂]/g,'"').replaceAll('［','[').replaceAll('］',']')
       if(!line)continue
       let kind='Broad',body=line
@@ -223,5 +264,5 @@ globalThis.QueryLatch = (() => {
       return '"'+v.replaceAll('"','""')+'"'
     }).join(',')).join('\r\n')
   }
-  return {parse,tokens,rules,matches,index,audit,narrow,csv}
+  return {parse,tokens,negativeHeader,rules,matches,index,audit,narrow,csv}
 })()

@@ -73,9 +73,9 @@ for n,k in enumerate(list(langs)[1:]):
  errors={key:val for key,val in mapping.items() if key in (d/'engine.js').read_text() and len(key)>14}
  js=js.replace("  $('error').textContent=message","  for(const [from,to] of Object.entries("+json.dumps(errors,ensure_ascii=False)+"))message=message.replace(from,to)\n  $('error').textContent=message")
  js='const sample='+json.dumps(sample,ensure_ascii=False)+'\n'+js.split('\n',1)[1]
- old="""$('neg').value='free\\n"shoe repair"\\n[used sneakers]\\nfree shipping'"""
+ old="""const exampleNegatives='free\\n"shoe repair"\\n[used sneakers]\\nfree shipping'"""
  assert old in js
- js=js.replace(old,"$('neg').value="+json.dumps(rule_sample,ensure_ascii=False))
+ js=js.replace(old,"const exampleNegatives="+json.dumps(rule_sample,ensure_ascii=False))
  js=js.replace("$('decimal').value='.'","$('decimal').value="+json.dumps(dec))
  (d/('ui-'+k+'.js')).write_text(js)
 p=d/'sitemap.xml'

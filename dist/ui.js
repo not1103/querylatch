@@ -6,6 +6,7 @@ const home='https://querylatch.noblebag4.chatgpt.site/'
 let proposal=null
 let sourceName='',report,rs,indexed,analysis,filtered,off=new Set(),page=0,scope=[],version=0
 const perPage=25
+const exampleNegatives='free\n"shoe repair"\n[used sneakers]\nfree shipping'
 const $intro=document.querySelector('.intro')
 function element(tag,text,cls){
   const el=document.createElement(tag)
@@ -18,7 +19,8 @@ function error(message=''){
   $('error').hidden=!message
 }
 function count(){
-  const n=$('neg').value.split(/\r?\n/).filter(s=>s.trim()).length
+  const rows=$('neg').value.split(/\r\n?|\n/).filter(s=>s.trim())
+  const n=rows.length-(Q.negativeHeader?.(rows[0])?1:0)
   $('count').textContent=n+' keyword'+(n===1?'':'s')
 }
 function mode(paste){
@@ -69,7 +71,7 @@ $('edit').onclick=edit
 $('demo').onclick=()=>{
   if(($('report').value||$('neg').value)&&!confirm('Replace current inputs with sample data?'))return
   reset();$('report').value=sample;sourceName='Sample data';$('filename').textContent='Sample · Footwear search terms'
-  $('neg').value='free\n"shoe repair"\n[used sneakers]\nfree shipping'
+  $('neg').value=exampleNegatives
   count();run()
 }
 function options(id,records,field){
@@ -91,6 +93,7 @@ function run(){
   error()
   try{
     report=Q.parse($('report').value,$('decimal').value)
+    if(!Q.negativeHeader&&/[\t,;]/.test($('neg').value))throw Error('Reload the page before reviewing a table.')
     rs=Q.rules($('neg').value)
     off.clear();$('only').checked=false
     options('campaign',report.list,'campaign');options('group',report.list,'group');$('group').parentElement.hidden ||= !$('campaign').value && !$('campaign').parentElement.hidden
@@ -174,6 +177,27 @@ function save(name,text,type){
   const a=element('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
+function installListHelp(){
+  const hint=$('lineHelp')||$('neg').nextElementSibling
+  const toggle=element('button','Two-column list?','link')
+  const box=element('span'),button=element('button','Download example CSV','link')
+  toggle.id='list-help';box.id='list-format';button.id='list-template'
+  toggle.type=button.type='button'
+  box.hidden=true
+  toggle.setAttribute('aria-controls',box.id)
+  toggle.setAttribute('aria-expanded','false')
+  toggle.onclick=()=>{
+    box.hidden=!box.hidden
+    toggle.setAttribute('aria-expanded',String(!box.hidden))
+  }
+  box.append(element('span','Paste Keyword and Type with the English headers. Use Negative broad, Negative phrase or Negative exact. Keep one target per list.'),button)
+  button.onclick=()=>{
+    const rows=Q.rules(exampleNegatives).map(r=>[r.kind==="Broad"?r.line:r.line.slice(1,-1),'Negative '+r.kind.toLowerCase()])
+    save('querylatch-negatives.csv',Q.csv([['Keyword','Type'],...rows]),'text/csv;charset=utf-8')
+  }
+  hint.append(' ',toggle,box)
+}
+installListHelp()
 $('save').onclick=()=>save('querylatch-enabled.txt',rs.filter((r,i)=>!off.has(i)).map(r=>r.line).join('\n'),'text/plain;charset=utf-8')
 $('export').onclick=()=>save('querylatch-review.csv',Q.csv([['Search term','Campaign','Ad group','Matched negatives','Conversions','Cost','Conv. value','Currency code'],...filtered.map(r=>[r.term,r.campaign,r.group,r.active.map(i=>rs[i].line).join(' | '),r.conv,report.hasCost?r.cost:'',report.hasValue?r.value:'',report.currency])]),'text/csv;charset=utf-8')
 $('print').onclick=()=>window.print()

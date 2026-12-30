@@ -6,6 +6,7 @@ const home='https://querylatch.noblebag4.chatgpt.site/pt'
 let proposal=null
 let sourceName='',report,rs,indexed,analysis,filtered,off=new Set(),page=0,scope=[],version=0
 const perPage=25
+const exampleNegatives="grátis\n\"conserto de calçados\"\n[tênis usados]\nfrete grátis"
 const $intro=document.querySelector('.intro')
 function element(tag,text,cls){
   const el=document.createElement(tag)
@@ -14,12 +15,13 @@ function element(tag,text,cls){
   return el
 }
 function error(message=''){
-  for(const [from,to] of Object.entries({"Choose a report or paste a table first.": "Escolha um relatório ou cole uma tabela.", "Include Search term and Conversions as column headers. Use CSV or tab-separated text.": "Inclua Termo de pesquisa e Conversões em CSV ou TSV.", "Enter 1 to 1,000 negative keywords, one per line.": "Digite de 1 a 1.000 negativas, uma por linha.", "Check the number format at record": "Confira o número no registro", "or switch the decimal separator.": "ou altere o separador decimal.", "Use one currency per report.": "Use apenas uma moeda por relatório.", "Missing term or inconsistent columns at record": "Termo ausente ou colunas inconsistentes na linha", "Check brackets, symbols or length on this negative:": "Confira colchetes, símbolos ou tamanho da negativa:", "Missing conversions at record": "Faltam conversões no registro", ". Enter zero only if confirmed.": ". Insira zero somente se confirmado.", "Duplicate report columns. Keep one column for each metric and dimension.": "Há colunas duplicadas. Mantenha uma por métrica e dimensão."}))message=message.replace(from,to)
+  for(const [from,to] of Object.entries({"Choose a report or paste a table first.": "Escolha um relatório ou cole uma tabela.", "Include Search term and Conversions as column headers. Use CSV or tab-separated text.": "Inclua Termo de pesquisa e Conversões em CSV ou TSV.", "Enter 1 to 1,000 negative keywords, one per line.": "Digite de 1 a 1.000 negativas, uma por linha.", "Check the number format at record": "Confira o número no registro", "or switch the decimal separator.": "ou altere o separador decimal.", "Use one currency per report.": "Use apenas uma moeda por relatório.", "Missing term or inconsistent columns at record": "Termo ausente ou colunas inconsistentes na linha", "Check brackets, symbols or length on this negative:": "Confira colchetes, símbolos ou tamanho da negativa:", "Missing conversions at record": "Faltam conversões no registro", ". Enter zero only if confirmed.": ". Insira zero somente se confirmado.", "Duplicate report columns. Keep one column for each metric and dimension.": "Há colunas duplicadas. Mantenha uma por métrica e dimensão.", "Paste one negative per line or only Keyword and Type with headers. Do not combine targets.": "Cole uma negativa por linha ou apenas Keyword e Type com cabeçalhos. Separe os escopos.", "Use plain keyword text and Negative broad, Negative phrase or Negative exact. Check table row": "Use o termo sem aspas ou colchetes e Negative broad, Negative phrase ou Negative exact. Confira a linha"}))message=message.replace(from,to)
   $('error').textContent=message
   $('error').hidden=!message
 }
 function count(){
-  const n=$('neg').value.split(/\r?\n/).filter(s=>s.trim()).length
+  const rows=$('neg').value.split(/\r\n?|\n/).filter(s=>s.trim())
+  const n=rows.length-(Q.negativeHeader?.(rows[0])?1:0)
   $('count').textContent=n+" palavras"
 }
 function mode(paste){
@@ -70,7 +72,7 @@ $('edit').onclick=edit
 $('demo').onclick=()=>{
   if(($('report').value||$('neg').value)&&!confirm("Substituir os dados pelo exemplo?"))return
   reset();$('report').value=sample;sourceName="Exemplo";$('filename').textContent="Exemplo · calçados"
-  $('neg').value="grátis\n\"conserto de calçados\"\n[tênis usados]\nfrete grátis"
+  $('neg').value=exampleNegatives
   count();run()
 }
 function options(id,records,field){
@@ -92,6 +94,7 @@ function run(){
   error()
   try{
     report=Q.parse($('report').value,$('decimal').value)
+    if(!Q.negativeHeader&&/[\t,;]/.test($('neg').value))throw Error("Recarregue a página antes de verificar a tabela.")
     rs=Q.rules($('neg').value)
     off.clear();$('only').checked=false
     options('campaign',report.list,'campaign');options('group',report.list,'group');$('group').parentElement.hidden ||= !$('campaign').value && !$('campaign').parentElement.hidden
@@ -175,6 +178,27 @@ function save(name,text,type){
   const a=element('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
+function installListHelp(){
+  const hint=$('lineHelp')||$('neg').nextElementSibling
+  const toggle=element('button',"Lista de duas colunas?",'link')
+  const box=element('span'),button=element('button',"Baixar CSV de exemplo",'link')
+  toggle.id='list-help';box.id='list-format';button.id='list-template'
+  toggle.type=button.type='button'
+  box.hidden=true
+  toggle.setAttribute('aria-controls',box.id)
+  toggle.setAttribute('aria-expanded','false')
+  toggle.onclick=()=>{
+    box.hidden=!box.hidden
+    toggle.setAttribute('aria-expanded',String(!box.hidden))
+  }
+  box.append(element('span',"Cole Keyword e Type com os cabeçalhos em inglês. Use Negative broad, Negative phrase ou Negative exact. Cada lista deve ter um único escopo."),button)
+  button.onclick=()=>{
+    const rows=Q.rules(exampleNegatives).map(r=>[r.kind==="Broad"?r.line:r.line.slice(1,-1),'Negative '+r.kind.toLowerCase()])
+    save('querylatch-negatives.csv',Q.csv([['Keyword','Type'],...rows]),'text/csv;charset=utf-8')
+  }
+  hint.append(' ',toggle,box)
+}
+installListHelp()
 $('save').onclick=()=>save('querylatch-enabled.txt',rs.filter((r,i)=>!off.has(i)).map(r=>r.line).join('\n'),'text/plain;charset=utf-8')
 $('export').onclick=()=>save('querylatch-review.csv',Q.csv([['Search term','Campaign','Ad group','Matched negatives','Conversions','Cost','Conv. value','Currency code'],...filtered.map(r=>[r.term,r.campaign,r.group,r.active.map(i=>rs[i].line).join(' | '),r.conv,report.hasCost?r.cost:'',report.hasValue?r.value:'',report.currency])]),'text/csv;charset=utf-8')
 $('print').onclick=()=>window.print()

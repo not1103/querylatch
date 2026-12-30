@@ -6,6 +6,7 @@ const home='https://querylatch.noblebag4.chatgpt.site/zh'
 let proposal=null
 let sourceName='',report,rs,indexed,analysis,filtered,off=new Set(),page=0,scope=[],version=0
 const perPage=25
+const exampleNegatives="免費\n\"修鞋\"\n[二手 波鞋]\n免費 送貨"
 const $intro=document.querySelector('.intro')
 function element(tag,text,cls){
   const el=document.createElement(tag)
@@ -14,12 +15,13 @@ function element(tag,text,cls){
   return el
 }
 function error(message=''){
-  for(const [from,to] of Object.entries({"Choose a report or paste a table first.": "請先揀選報表或貼上表格。", "Include Search term and Conversions as column headers. Use CSV or tab-separated text.": "請加入「搜尋字詞」同「轉換次數」欄名，用 CSV 或 TSV 格式。", "Enter 1 to 1,000 negative keywords, one per line.": "請輸入 1 至 1,000 個否定字，每行一個。", "Check the number format at record": "檢查數字格式，記錄", "or switch the decimal separator.": "或者切換小數分隔符號。", "Use one currency per report.": "每份報表只可以用一種貨幣。", "Missing term or inconsistent columns at record": "搜尋字詞缺失或欄數錯誤，記錄", "Check brackets, symbols or length on this negative:": "請檢查括號、符號同長度：", "Missing conversions at record": "以下記錄缺少轉換次數", ". Enter zero only if confirmed.": "。確認冇轉換先可以填 0。", "Duplicate report columns. Keep one column for each metric and dimension.": "報表有重複欄位。同一項指標或維度只可以保留一欄。"}))message=message.replace(from,to)
+  for(const [from,to] of Object.entries({"Choose a report or paste a table first.": "請先揀選報表或貼上表格。", "Include Search term and Conversions as column headers. Use CSV or tab-separated text.": "請加入「搜尋字詞」同「轉換次數」欄名，用 CSV 或 TSV 格式。", "Enter 1 to 1,000 negative keywords, one per line.": "請輸入 1 至 1,000 個否定字，每行一個。", "Check the number format at record": "檢查數字格式，記錄", "or switch the decimal separator.": "或者切換小數分隔符號。", "Use one currency per report.": "每份報表只可以用一種貨幣。", "Missing term or inconsistent columns at record": "搜尋字詞缺失或欄數錯誤，記錄", "Check brackets, symbols or length on this negative:": "請檢查括號、符號同長度：", "Missing conversions at record": "以下記錄缺少轉換次數", ". Enter zero only if confirmed.": "。確認冇轉換先可以填 0。", "Duplicate report columns. Keep one column for each metric and dimension.": "報表有重複欄位。同一項指標或維度只可以保留一欄。", "Paste one negative per line or only Keyword and Type with headers. Do not combine targets.": "請每行填一個否定字，或者只貼 Keyword 同 Type 兩欄連表頭。唔同套用範圍要分開。", "Use plain keyword text and Negative broad, Negative phrase or Negative exact. Check table row": "關鍵字唔好加引號或括號。類型只可以填 Negative broad、Negative phrase 或 Negative exact。請檢查表格行號"}))message=message.replace(from,to)
   $('error').textContent=message
   $('error').hidden=!message
 }
 function count(){
-  const n=$('neg').value.split(/\r?\n/).filter(s=>s.trim()).length
+  const rows=$('neg').value.split(/\r\n?|\n/).filter(s=>s.trim())
+  const n=rows.length-(Q.negativeHeader?.(rows[0])?1:0)
   $('count').textContent=n+" 個關鍵字"
 }
 function mode(paste){
@@ -70,7 +72,7 @@ $('edit').onclick=edit
 $('demo').onclick=()=>{
   if(($('report').value||$('neg').value)&&!confirm("用示例取代目前輸入？"))return
   reset();$('report').value=sample;sourceName="示例資料";$('filename').textContent="示例 · 鞋店搜尋"
-  $('neg').value="免費\n\"修鞋\"\n[二手 波鞋]\n免費 送貨"
+  $('neg').value=exampleNegatives
   count();run()
 }
 function options(id,records,field){
@@ -92,6 +94,7 @@ function run(){
   error()
   try{
     report=Q.parse($('report').value,$('decimal').value)
+    if(!Q.negativeHeader&&/[\t,;]/.test($('neg').value))throw Error("請重新載入頁面，再檢查表格。")
     rs=Q.rules($('neg').value)
     off.clear();$('only').checked=false
     options('campaign',report.list,'campaign');options('group',report.list,'group');$('group').parentElement.hidden ||= !$('campaign').value && !$('campaign').parentElement.hidden
@@ -175,6 +178,27 @@ function save(name,text,type){
   const a=element('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
+function installListHelp(){
+  const hint=$('lineHelp')||$('neg').nextElementSibling
+  const toggle=element('button',"有兩欄清單？",'link')
+  const box=element('span'),button=element('button',"下載 CSV 範本",'link')
+  toggle.id='list-help';box.id='list-format';button.id='list-template'
+  toggle.type=button.type='button'
+  box.hidden=true
+  toggle.setAttribute('aria-controls',box.id)
+  toggle.setAttribute('aria-expanded','false')
+  toggle.onclick=()=>{
+    box.hidden=!box.hidden
+    toggle.setAttribute('aria-expanded',String(!box.hidden))
+  }
+  box.append(element('span',"連英文表頭 Keyword 同 Type 一齊貼上。類型填 Negative broad、Negative phrase 或 Negative exact。每張清單只用同一個套用範圍。"),button)
+  button.onclick=()=>{
+    const rows=Q.rules(exampleNegatives).map(r=>[r.kind==="Broad"?r.line:r.line.slice(1,-1),'Negative '+r.kind.toLowerCase()])
+    save('querylatch-negatives.csv',Q.csv([['Keyword','Type'],...rows]),'text/csv;charset=utf-8')
+  }
+  hint.append(' ',toggle,box)
+}
+installListHelp()
 $('save').onclick=()=>save('querylatch-enabled.txt',rs.filter((r,i)=>!off.has(i)).map(r=>r.line).join('\n'),'text/plain;charset=utf-8')
 $('export').onclick=()=>save('querylatch-review.csv',Q.csv([['Search term','Campaign','Ad group','Matched negatives','Conversions','Cost','Conv. value','Currency code'],...filtered.map(r=>[r.term,r.campaign,r.group,r.active.map(i=>rs[i].line).join(' | '),r.conv,report.hasCost?r.cost:'',report.hasValue?r.value:'',report.currency])]),'text/csv;charset=utf-8')
 $('print').onclick=()=>window.print()

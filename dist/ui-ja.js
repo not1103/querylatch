@@ -6,6 +6,7 @@ const home='https://querylatch.noblebag4.chatgpt.site/ja'
 let proposal=null
 let sourceName='',report,rs,indexed,analysis,filtered,off=new Set(),page=0,scope=[],version=0
 const perPage=25
+const exampleNegatives="無料\n\"靴 修理\"\n[中古 スニーカー]\n送料 無料"
 const $intro=document.querySelector('.intro')
 function element(tag,text,cls){
   const el=document.createElement(tag)
@@ -14,12 +15,13 @@ function element(tag,text,cls){
   return el
 }
 function error(message=''){
-  for(const [from,to] of Object.entries({"Choose a report or paste a table first.": "レポートまたは表を入力してください。", "Include Search term and Conversions as column headers. Use CSV or tab-separated text.": "CSV または TSV に検索語句とコンバージョンの列を含めてください。", "Enter 1 to 1,000 negative keywords, one per line.": "1～1,000 件の除外語を 1 行ずつ入力してください。", "Check the number format at record": "数値の形式を確認してください。行", "or switch the decimal separator.": "または小数点を変更してください。", "Use one currency per report.": "通貨を統一してください。", "Missing term or inconsistent columns at record": "語句または列数を確認してください。行", "Check brackets, symbols or length on this negative:": "記号や長さを確認してください：", "Missing conversions at record": "コンバージョン数がありません。行", ". Enter zero only if confirmed.": "。ゼロと確認できた場合のみ 0 を入力してください。", "Duplicate report columns. Keep one column for each metric and dimension.": "列が重複しています。各指標とディメンションには 1 列ずつ使用してください。"}))message=message.replace(from,to)
+  for(const [from,to] of Object.entries({"Choose a report or paste a table first.": "レポートまたは表を入力してください。", "Include Search term and Conversions as column headers. Use CSV or tab-separated text.": "CSV または TSV に検索語句とコンバージョンの列を含めてください。", "Enter 1 to 1,000 negative keywords, one per line.": "1～1,000 件の除外語を 1 行ずつ入力してください。", "Check the number format at record": "数値の形式を確認してください。行", "or switch the decimal separator.": "または小数点を変更してください。", "Use one currency per report.": "通貨を統一してください。", "Missing term or inconsistent columns at record": "語句または列数を確認してください。行", "Check brackets, symbols or length on this negative:": "記号や長さを確認してください：", "Missing conversions at record": "コンバージョン数がありません。行", ". Enter zero only if confirmed.": "。ゼロと確認できた場合のみ 0 を入力してください。", "Duplicate report columns. Keep one column for each metric and dimension.": "列が重複しています。各指標とディメンションには 1 列ずつ使用してください。", "Paste one negative per line or only Keyword and Type with headers. Do not combine targets.": "除外キーワードを 1 行に 1 件ずつ入力するか、見出し付きで Keyword と Type の 2 列だけ貼り付けてください。適用範囲ごとに分けてください。", "Use plain keyword text and Negative broad, Negative phrase or Negative exact. Check table row": "キーワードに引用符や括弧を付けず、種類は Negative broad、Negative phrase、Negative exact を指定してください。確認する行番号"}))message=message.replace(from,to)
   $('error').textContent=message
   $('error').hidden=!message
 }
 function count(){
-  const n=$('neg').value.split(/\r?\n/).filter(s=>s.trim()).length
+  const rows=$('neg').value.split(/\r\n?|\n/).filter(s=>s.trim())
+  const n=rows.length-(Q.negativeHeader?.(rows[0])?1:0)
   $('count').textContent=n+" 件"
 }
 function mode(paste){
@@ -70,7 +72,7 @@ $('edit').onclick=edit
 $('demo').onclick=()=>{
   if(($('report').value||$('neg').value)&&!confirm("入力内容をサンプルに置き換えますか？"))return
   reset();$('report').value=sample;sourceName="サンプル";$('filename').textContent="サンプル・靴店"
-  $('neg').value="無料\n\"靴 修理\"\n[中古 スニーカー]\n送料 無料"
+  $('neg').value=exampleNegatives
   count();run()
 }
 function options(id,records,field){
@@ -92,6 +94,7 @@ function run(){
   error()
   try{
     report=Q.parse($('report').value,$('decimal').value)
+    if(!Q.negativeHeader&&/[\t,;]/.test($('neg').value))throw Error("ページを再読み込みしてから表を確認してください。")
     rs=Q.rules($('neg').value)
     off.clear();$('only').checked=false
     options('campaign',report.list,'campaign');options('group',report.list,'group');$('group').parentElement.hidden ||= !$('campaign').value && !$('campaign').parentElement.hidden
@@ -175,6 +178,27 @@ function save(name,text,type){
   const a=element('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
+function installListHelp(){
+  const hint=$('lineHelp')||$('neg').nextElementSibling
+  const toggle=element('button',"2 列のリストを使う",'link')
+  const box=element('span'),button=element('button',"サンプル CSV をダウンロード",'link')
+  toggle.id='list-help';box.id='list-format';button.id='list-template'
+  toggle.type=button.type='button'
+  box.hidden=true
+  toggle.setAttribute('aria-controls',box.id)
+  toggle.setAttribute('aria-expanded','false')
+  toggle.onclick=()=>{
+    box.hidden=!box.hidden
+    toggle.setAttribute('aria-expanded',String(!box.hidden))
+  }
+  box.append(element('span',"英語の見出し Keyword と Type を含めて貼り付けます。種類は Negative broad、Negative phrase、Negative exact のいずれかを指定し、適用範囲ごとに分けてください。"),button)
+  button.onclick=()=>{
+    const rows=Q.rules(exampleNegatives).map(r=>[r.kind==="Broad"?r.line:r.line.slice(1,-1),'Negative '+r.kind.toLowerCase()])
+    save('querylatch-negatives.csv',Q.csv([['Keyword','Type'],...rows]),'text/csv;charset=utf-8')
+  }
+  hint.append(' ',toggle,box)
+}
+installListHelp()
 $('save').onclick=()=>save('querylatch-enabled.txt',rs.filter((r,i)=>!off.has(i)).map(r=>r.line).join('\n'),'text/plain;charset=utf-8')
 $('export').onclick=()=>save('querylatch-review.csv',Q.csv([['Search term','Campaign','Ad group','Matched negatives','Conversions','Cost','Conv. value','Currency code'],...filtered.map(r=>[r.term,r.campaign,r.group,r.active.map(i=>rs[i].line).join(' | '),r.conv,report.hasCost?r.cost:'',report.hasValue?r.value:'',report.currency])]),'text/csv;charset=utf-8')
 $('print').onclick=()=>window.print()
