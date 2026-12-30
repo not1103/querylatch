@@ -32,6 +32,8 @@ The revised sample matches three historical rows costing USD 198.50 and zero con
 
 [Compare three agency reports](https://querylatch.noblebag4.chatgpt.site/agency?src=github) made from the same fictional CSV. Treat all four exclusions as account-wide for 18 matched conversions. Apply the actual campaign and ad group targets for 14. Disable the Shipping list and 12 remain. These are example reports from the separate agency edition.
 
+**Why do just two drop out?** Shipping matches 10 historical conversions. Eight also match `free` in the Running ad group. [Watch the 31-second Agency demo](https://querylatch.noblebag4.chatgpt.site/agency?src=github#walkthrough) or [open the one-page client PDF](https://querylatch.noblebag4.chatgpt.site/agency-report.pdf) to see what changed. Both examples are free to view.
+
 ## Use your data
 
 1. Download a Search terms report for one account, one date range and one currency. Include **Search term** and **Conversions**. Optional columns are **Campaign**, **Ad group**, **Cost**, **Conv. value** and **Currency code**.
