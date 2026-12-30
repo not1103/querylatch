@@ -34,6 +34,14 @@ The revised sample matches three historical rows costing USD 198.50 and zero con
 
 **Why do just two drop out?** Shipping matches 10 historical conversions. Eight also match `free` in the Running ad group. [Watch the 31-second Agency demo](https://querylatch.noblebag4.chatgpt.site/agency?src=github#walkthrough) or [open the one-page client PDF](https://querylatch.noblebag4.chatgpt.site/agency-report.pdf) to see what changed. Both examples are free to view.
 
+## Would you block “small jobs”?
+
+A plumber wants to keep `plumber for small jobs near me` open and block job applications. The negatives `jobs` and `"small jobs"` both match the customer. Changing just the first rule to `[jobs]` still blocks that customer and also lets a job search through.
+
+[Run the five-search example](https://querylatch.noblebag4.chatgpt.site/plans?src=github#example). Pick **Review draft** and decide what to do with `jobs at a plumbing company`. All figures are fictional. You can check the result independently in this free tool with the [five-row CSV](https://querylatch.noblebag4.chatgpt.site/plumbing.csv) and [original negatives](https://querylatch.noblebag4.chatgpt.site/plumbing.txt).
+
+The download in this repository remains free. [Compare editions](https://querylatch.noblebag4.chatgpt.site/plans?src=github) if you need saved tests for one reviewer (Solo, US$79 once) or campaign-specific lists and branded reports for an agency (Agency, US$499 once). Both paid editions are English desktop downloads, plus applicable tax.
+
 ## Use your data
 
 1. Download a Search terms report for one account, one date range and one currency. Include **Search term** and **Conversions**. Optional columns are **Campaign**, **Ad group**, **Cost**, **Conv. value** and **Currency code**.
