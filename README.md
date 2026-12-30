@@ -40,6 +40,8 @@ A plumber wants to keep `plumber for small jobs near me` open and block job appl
 
 [Run the five-search example](https://querylatch.noblebag4.chatgpt.site/plans?src=github#example). Pick **Review draft** and decide what to do with `jobs at a plumbing company`. All figures are fictional. You can check the result independently in this free tool with the [five-row CSV](https://querylatch.noblebag4.chatgpt.site/plumbing.csv) and [original negatives](https://querylatch.noblebag4.chatgpt.site/plumbing.txt).
 
+**What if the customer drops out of next week’s report?** [Try the four saved decisions on a new list](https://querylatch.noblebag4.chatgpt.site/plans?src=github#recheck). A broad `jobs` rule returns, and only three tests pass. To check the missing term for free, load the original five-row CSV above and paste the new negatives from the example. The rule still matches the repair search. The new report alone cannot tell you why that search is missing.
+
 The download in this repository remains free. [Compare editions](https://querylatch.noblebag4.chatgpt.site/plans?src=github) if you need saved tests for one reviewer (Solo, US$79 once) or campaign-specific lists and branded reports for an agency (Agency, US$499 once). Both paid editions are English desktop downloads, plus applicable tax.
 
 ## Use your data
