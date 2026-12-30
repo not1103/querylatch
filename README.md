@@ -4,7 +4,17 @@
 
 [繁體中文](https://querylatch.noblebag4.chatgpt.site/zh?src=github) · [Español](https://querylatch.noblebag4.chatgpt.site/es?src=github) · [Português](https://querylatch.noblebag4.chatgpt.site/pt?src=github) · [日本語](https://querylatch.noblebag4.chatgpt.site/ja?src=github)
 
-A broad negative for `free` also catches “running shoes free shipping”. Before you apply a list, replay a Google Search terms CSV in your browser. No sign-in or Google Ads API access required. Your report stays on your device.
+Replay a proposed negative keyword list against a Google Ads Search terms CSV. Your report stays in your browser. No sign-in or Google Ads API access is required.
+
+**Which search does a broad negative for `free` block?**
+
+- A. `free running shoes`
+- B. `running shoes free shipping`
+- Both searches
+
+[**Check your answer in the two-row quiz**](https://querylatch.noblebag4.chatgpt.site/free-shipping?src=github) · [繁體中文](https://querylatch.noblebag4.chatgpt.site/free-shipping-zh?src=github) · [Español](https://querylatch.noblebag4.chatgpt.site/free-shipping-es?src=github) · [Português](https://querylatch.noblebag4.chatgpt.site/free-shipping-pt?src=github) · [日本語](https://querylatch.noblebag4.chatgpt.site/free-shipping-ja?src=github)
+
+Switch the example to an exact negative, then open both rows in the checker. The figures come from the [fictional shoe store report](dist/sample.csv). Share the quiz with your team without sending any of your account data.
 
 [![Sample conflict review, switching rules off and comparing a draft](walkthrough.gif)](https://querylatch.noblebag4.chatgpt.site/?src=github#demo)
 
@@ -22,7 +32,7 @@ Restore all four rules. Open **Compare an exact-only draft** to generate and rep
 
 The revised sample matches three historical rows costing USD 198.50 and zero conversions. Spend is historical. No savings are implied.
 
-[Compare three agency reports](https://querylatch.noblebag4.chatgpt.site/agency) made from the same fictional CSV. Treat all four exclusions as account-wide for 18 matched conversions. Apply the actual campaign and ad group targets for 14. Disable the Shipping list and 12 remain. These are example reports from the separate agency edition.
+[Compare three agency reports](https://querylatch.noblebag4.chatgpt.site/agency?src=github) made from the same fictional CSV. Treat all four exclusions as account-wide for 18 matched conversions. Apply the actual campaign and ad group targets for 14. Disable the Shipping list and 12 remain. These are example reports from the separate agency edition.
 
 ## Use your data
 
