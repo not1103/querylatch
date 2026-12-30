@@ -16,6 +16,8 @@ Replay a proposed negative keyword list against a Google Ads Search terms CSV. Y
 
 Switch the example to an exact negative, then open both rows in the checker. The figures come from the [fictional shoe store report](dist/sample.csv). Share the quiz with your team without sending any of your account data.
 
+Watch the 18.5-second example with captions in [English](https://querylatch.noblebag4.chatgpt.site/guide?src=github#walkthrough), [繁體中文](https://querylatch.noblebag4.chatgpt.site/guide-zh?src=github#walkthrough), [Español](https://querylatch.noblebag4.chatgpt.site/guide-es?src=github#walkthrough), [Português](https://querylatch.noblebag4.chatgpt.site/guide-pt?src=github#walkthrough) or [日本語](https://querylatch.noblebag4.chatgpt.site/guide-ja?src=github#walkthrough). Each guide includes the MP4 and a sample CSV.
+
 [![Sample conflict review, switching rules off and comparing a draft](walkthrough.gif)](https://querylatch.noblebag4.chatgpt.site/?src=github#demo)
 
 ## A 30-second experiment
