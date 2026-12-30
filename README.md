@@ -1,22 +1,18 @@
 # QueryLatch · Google Ads negative keyword checker
 
-[**Try the sample**](https://querylatch.noblebag4.chatgpt.site/?src=github#demo) · [Run a local audit](https://querylatch.noblebag4.chatgpt.site/?src=github) · [Download the sample CSV](dist/sample.csv)
+Would excluding `free` also block a customer looking for `running shoes free shipping`? Try a single negative or replay an entire list against a Google Ads Search terms report. Your data stays in your browser. No sign-in or Google Ads account access required.
 
-[繁體中文](https://querylatch.noblebag4.chatgpt.site/zh?src=github) · [Español](https://querylatch.noblebag4.chatgpt.site/es?src=github) · [Português](https://querylatch.noblebag4.chatgpt.site/pt?src=github) · [日本語](https://querylatch.noblebag4.chatgpt.site/ja?src=github)
+**No CSV handy?** [Compare broad, phrase and exact](https://querylatch.noblebag4.chatgpt.site/negative-keyword-tester?src=github) on four sample searches. Replace them with up to 50 of your own, then download the comparison as a CSV.
 
-Replay a proposed negative keyword list against a Google Ads Search terms CSV. Your report stays in your browser. No sign-in or Google Ads API access is required.
+| Language | One keyword | Full audit | Two searches | 18.5 s demo |
+| --- | --- | --- | --- | --- |
+| English | [Test one keyword](https://querylatch.noblebag4.chatgpt.site/negative-keyword-tester?src=github) | [Review a CSV](https://querylatch.noblebag4.chatgpt.site/?src=github) | [Quiz](https://querylatch.noblebag4.chatgpt.site/free-shipping?src=github) | [Watch](https://querylatch.noblebag4.chatgpt.site/guide?src=github#walkthrough) |
+| 繁體中文 | [試一個否定字](https://querylatch.noblebag4.chatgpt.site/negative-keyword-tester-zh?src=github) | [檢查 CSV](https://querylatch.noblebag4.chatgpt.site/zh?src=github) | [小測驗](https://querylatch.noblebag4.chatgpt.site/free-shipping-zh?src=github) | [睇示範](https://querylatch.noblebag4.chatgpt.site/guide-zh?src=github#walkthrough) |
+| Español | [Probar una negativa](https://querylatch.noblebag4.chatgpt.site/negative-keyword-tester-es?src=github) | [Revisar CSV](https://querylatch.noblebag4.chatgpt.site/es?src=github) | [Prueba](https://querylatch.noblebag4.chatgpt.site/free-shipping-es?src=github) | [Ver vídeo](https://querylatch.noblebag4.chatgpt.site/guide-es?src=github#walkthrough) |
+| Português | [Testar uma negativa](https://querylatch.noblebag4.chatgpt.site/negative-keyword-tester-pt?src=github) | [Verificar CSV](https://querylatch.noblebag4.chatgpt.site/pt?src=github) | [Quiz](https://querylatch.noblebag4.chatgpt.site/free-shipping-pt?src=github) | [Ver vídeo](https://querylatch.noblebag4.chatgpt.site/guide-pt?src=github#walkthrough) |
+| 日本語 | [除外キーワードを試す](https://querylatch.noblebag4.chatgpt.site/negative-keyword-tester-ja?src=github) | [CSV を確認](https://querylatch.noblebag4.chatgpt.site/ja?src=github) | [クイズ](https://querylatch.noblebag4.chatgpt.site/free-shipping-ja?src=github) | [動画を見る](https://querylatch.noblebag4.chatgpt.site/guide-ja?src=github#walkthrough) |
 
-**Which search does a broad negative for `free` block?**
-
-- A. `free running shoes`
-- B. `running shoes free shipping`
-- Both searches
-
-[**Check your answer in the two-row quiz**](https://querylatch.noblebag4.chatgpt.site/free-shipping?src=github) · [繁體中文](https://querylatch.noblebag4.chatgpt.site/free-shipping-zh?src=github) · [Español](https://querylatch.noblebag4.chatgpt.site/free-shipping-es?src=github) · [Português](https://querylatch.noblebag4.chatgpt.site/free-shipping-pt?src=github) · [日本語](https://querylatch.noblebag4.chatgpt.site/free-shipping-ja?src=github)
-
-Switch the example to an exact negative, then open both rows in the checker. The figures come from the [fictional shoe store report](dist/sample.csv). Share the quiz with your team without sending any of your account data.
-
-Watch the 18.5-second example with captions in [English](https://querylatch.noblebag4.chatgpt.site/guide?src=github#walkthrough), [繁體中文](https://querylatch.noblebag4.chatgpt.site/guide-zh?src=github#walkthrough), [Español](https://querylatch.noblebag4.chatgpt.site/guide-es?src=github#walkthrough), [Português](https://querylatch.noblebag4.chatgpt.site/guide-pt?src=github#walkthrough) or [日本語](https://querylatch.noblebag4.chatgpt.site/guide-ja?src=github#walkthrough). Each guide includes the MP4 and a sample CSV.
+[**Run the full sample**](https://querylatch.noblebag4.chatgpt.site/?src=github#demo) · [Download the fictional shoe store CSV](dist/sample.csv)
 
 [![Sample conflict review, switching rules off and comparing a draft](walkthrough.gif)](https://querylatch.noblebag4.chatgpt.site/?src=github#demo)
 
