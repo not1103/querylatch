@@ -12,6 +12,15 @@ test('Google Search negative examples',()=>{
   eq.equal(match(q,'[running shoes]'),e)
  }
 })
+test('plumber can keep a repair search and exclude two job searches',()=>{
+ const terms=['plumber for small jobs near me','plumber jobs near me','apply for a plumbing job']
+ const blocked=(...negatives)=>terms.map(term=>negatives.some(negative=>match(term,negative)))
+ for(const negative of ['jobs','"jobs"'])eq.deepEqual(blocked(negative),[true,true,false])
+ for(const negative of ['job','"job"'])eq.deepEqual(blocked(negative),[false,false,true])
+ for(const negative of ['[job]','[jobs]'])eq.deepEqual(blocked(negative),[false,false,false])
+ eq.deepEqual(blocked('[plumber jobs near me]','[apply for a plumbing job]'),[false,true,true])
+ eq.deepEqual(blocked('[jobs]','"small jobs"'),[true,false,false])
+})
 test('accent, case and word limits',()=>{
  eq(match('CAFÉ','café'));eq(!match('café','cafe'));eq(!match('sugarfree','free'))
  eq(!match('shoe '.repeat(16)+'free','free'))

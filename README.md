@@ -36,7 +36,17 @@ The revised sample matches three historical rows costing USD 198.50 and zero con
 
 ## Would you block “small jobs”?
 
-A plumber wants to keep `plumber for small jobs near me` open and block job applications. The negatives `jobs` and `"small jobs"` both match the customer. Changing just the first rule to `[jobs]` still blocks that customer and also lets a job search through.
+A plumber wants repair enquiries and wants to exclude job applications. [Test `jobs` against three searches](https://querylatch.noblebag4.chatgpt.site/negative-keyword-tester?example=jobs), then switch to `job`. Both broad and phrase negatives give the same result for each of these single words.
+
+| Fictional search | `jobs` | `job` | `[jobs]` |
+| --- | --- | --- | --- |
+| plumber for small jobs near me | Blocked | Open | Open |
+| plumber jobs near me | Blocked | Open | Open |
+| apply for a plumbing job | Open | Blocked | Open |
+
+Two exact negatives, `[plumber jobs near me]` and `[apply for a plumbing job]`, exclude just the two job searches in this example. Open means the tested rule allows that text. Other rules can still exclude it. Run `node --test --test-name-pattern="plumber" test.cjs` to reproduce all three rows.
+
+Next, try a separate list with `jobs` and `"small jobs"`. Changing `jobs` to `[jobs]` still blocks the customer looking for a small repair because the second rule applies.
 
 [Run the five-search example](https://querylatch.noblebag4.chatgpt.site/plans?src=github#example). Pick **Review draft** and decide what to do with `jobs at a plumbing company`. All figures are fictional. You can check the result independently in this free tool with the [five-row CSV](https://querylatch.noblebag4.chatgpt.site/plumbing.csv) and [original negatives](https://querylatch.noblebag4.chatgpt.site/plumbing.txt).
 
