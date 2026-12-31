@@ -1,6 +1,6 @@
 # QueryLatch · Google Ads negative keyword checker
 
-[![NoLogin directory badge](https://nologin.tools/badges/flat.svg)](https://nologin.tools/badge) **Badge application only. QueryLatch has not yet been certified.**
+[![NoLogin directory badge](https://nologin.tools/badges/flat.svg)](https://nologin.tools/badge) [NoLogin verified the GitHub Pages edition on 31 December 2026](https://nologin.tools/badge/not1103-github-io-querylatch) · [Read the 83/100 review](https://nologin.tools/tool/not1103-github-io-querylatch)
 
 [Run the free browser edition](https://not1103.github.io/querylatch/?src=github&t=readme) · [View the free source](dist/) · [Compare editions](https://querylatch.noblebag4.chatgpt.site/plans?src=github&t=readme)
 
